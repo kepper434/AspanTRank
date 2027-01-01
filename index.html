@@ -16,12 +16,12 @@
 <section class="page active" id="dash"><div class="grid"><div class="card"><div class="sub">AKTUELLER RANG</div><div class="row" style="justify-content:flex-start;margin:12px 0"><div id="rankicon"></div><div><div class="rank" id="rank">Rookie I</div><div class="muted" id="points">0 Rangpunkte</div></div></div><div class="row"><small class="muted">Fortschritt zur nächsten Stufe</small><b id="next">0 / 1</b></div><div class="bar"><span id="rankbar" style="width:0%"></span></div></div><div class="card"><div class="sub">WOCHENFORTSCHRITT</div><div class="big" id="weekpct">0%</div><div class="bar"><span id="weekbar" style="width:0%"></span></div><p class="muted" id="remaining">4 Ziele offen</p></div></div>
 <div class="three"><div class="card"><div class="big" id="gymtotal">0</div><div class="sub">GYM-EINHEITEN</div></div><div class="card"><div class="big" id="kmtotal">0</div><div class="sub">LAUFKILOMETER</div></div><div class="card"><div class="big" id="pointstotal">0</div><div class="sub">RANGPUNKTE</div></div></div>
 <div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div><p class="muted">Alle vier Ziele müssen erreicht sein. Gym ist nur ein Pflichtziel und zählt nicht für die Übererfüllung. Die drei anderen Ziele bestimmen den Bonus: 25 % mehr = 2, 50 % = 3, 75 % = 4, 100 % = 5 Punkte. Das Gym-Ziel begrenzt den Wochenbonus: 1 Gym-Einheit = max. 2 Punkte, 2 = max. 3, 3 = max. 4, 4 = max. 5. Unter dem eingestellten Gym-Ziel gilt die Woche als nicht erfüllt.</p></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
-<section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div><div class="field" id="runMetrics" style="display:none"><label for="runPace">Laufpace (Minuten pro Kilometer, z. B. 5.5)</label><input class="input" id="runPace" type="number" min="2" max="30" step="0.1" placeholder="z. B. 5.5"><small>Optional; nur echte gemessene Werte eintragen.</small></div>
+<section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div>
 <div class="field"><label for="note">Notiz (optional)</label><input class="input" id="note" maxlength="100" placeholder="z. B. Oberkörper, lockerer Lauf …"></div></div><button class="btn primary" style="width:100%;margin-top:16px" onclick="addActivity()">Aktivität speichern</button>
 <div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
 
 <section class="page" id="ranks"><h1>Rangübersicht</h1><p class="muted">20 Ränge mit fünf Unterstufen. Tippe bei einem Rang auf Info, um die Wochenanforderungen zu sehen.</p><div class="rankgrid" id="ranklist"></div></section>
-<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>TGH</small></div><div><b>—</b><small>SPD</small></div></div></div><div class="notice">Bewertung aus echten Trainingsdaten der letzten sechs Monate: STR aus Liegestützen, Klimmzügen und GymScore; END aus Laufkilometern und Laufeinheiten; TGH aus Erfolgs- und Trainingswochen; SPD aus tatsächlich erfasster Laufpace. OVR ist der Mittelwert der vier Attribute. Nicht messbare Werte bleiben offen.</div>
+<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>TGH</small></div></div></div><div class="notice">Bewertung aus echten Trainingsdaten der letzten sechs Monate: STR aus Liegestützen, Klimmzügen und GymScore; END aus Laufkilometern und Laufeinheiten; TGH aus Erfolgs- und Trainingswochen. OVR ist der Mittelwert der drei Attribute. Nicht messbare Werte bleiben offen.</div>
 <button class="btn primary" onclick="exportPlayerCard()">Player Card als Bild exportieren</button></section>
 <section class="page" id="stats"><h1>Statistiken</h1><div class="three" id="statsgrid"></div><div class="card"><h2>Wochenhistorie</h2><div id="history"></div></div>
 <div class="card"><h2>Ranghistorie</h2><div id="rankHistory"></div></div>
@@ -224,13 +224,11 @@ function calcAttributes(){
  const end=gymScore===null||!endSessions?null:Math.round(.75*norm(runKm,run[idx][sub]*18)+.25*norm(endSessions,36));
  const successes=weekRows.filter(([k,v])=>v.status==="success").length;
  const tgh=weekRows.length?Math.round(.7*norm(successes,18)+.3*norm(activeWeeks.length,18)):null;
- const paces=a.filter(x=>x.type==="run"&&Number(x.pace)>0).map(x=>Number(x.pace));
- const spd=paces.length?Math.round(norm(12-Math.min(...paces),9)):null;
- const attrs={STR:str,END:end,TGH:tgh,SPD:spd};
+ const attrs={STR:str,END:end,TGH:tgh};
  const sickWeeks=new Set(Object.entries(d.weeks).filter(([k,v])=>k>=wk(cutoff)&&v.status==="sick").map(([k])=>k));
  const eligibleWeeks=new Set([...activeWeeks,...sickWeeks]);
  const sufficient=Object.values(attrs).every(v=>Number.isFinite(v));
- return {attrs,ovr:sufficient?Math.round(Object.values(attrs).reduce((s,v)=>s+v,0)/4):null,gymScore,cutoff,activeWeeks:activeWeeks.length,unlockWeeks:eligibleWeeks.size};
+ return {attrs,ovr:sufficient?Math.round(Object.values(attrs).reduce((s,v)=>s+v,0)/3):null,gymScore,cutoff,activeWeeks:activeWeeks.length,unlockWeeks:eligibleWeeks.size};
 }
 function renderCard(label){
  ensureExtensions();
@@ -239,9 +237,9 @@ function renderCard(label){
  const oldest=d.activities.map(x=>x.date).filter(x=>x>=c.cutoff).sort()[0];
  const days=oldest?Math.floor((day(ymd())-day(oldest))/864e5):0;
  const unlock=c.unlockWeeks>=18&&days>=180;
- ["STR","END","TGH","SPD"].forEach((key,i)=>vals[i].textContent=unlock&&c.attrs[key]!==null?c.attrs[key]:"—");
+ ["STR","END","TGH"].forEach((key,i)=>vals[i].textContent=unlock&&c.attrs[key]!==null?c.attrs[key]:"—");
  document.querySelector(".ovr").textContent=unlock&&c.ovr!==null?c.ovr:"—";
- box.textContent=unlock?(c.ovr===null?"Noch fehlen echte Trainingsdaten für mindestens ein Attribut.":"OVR "+c.ovr+" · Vier Attribute · Sechsmonatsfenster."):("Freischaltung: "+Math.min(99,Math.floor(Math.min(c.unlockWeeks/18,days/180)*100))+" % · "+c.unlockWeeks+"/18 anrechenbare Wochen (inkl. Sick Leave).");
+ box.textContent=unlock?(c.ovr===null?"Noch fehlen echte Trainingsdaten für mindestens ein Attribut.":"OVR "+c.ovr+" · Drei Attribute · Sechsmonatsfenster."):("Freischaltung: "+Math.min(99,Math.floor(Math.min(c.unlockWeeks/18,days/180)*100))+" % · "+c.unlockWeeks+"/18 anrechenbare Wochen (inkl. Sick Leave).");
  if(unlock&&c.ovr!==null){const last=d.ovrHistory[d.ovrHistory.length-1];if(!last||last.date!==ymd())d.ovrHistory.push({date:ymd(),ovr:c.ovr,attrs:c.attrs});}
 }
 function renderStats(){
@@ -331,11 +329,8 @@ addActivity=function(){
  if(!(value>0&&value<=5000)||(["push","pull"].includes(type)&&!Number.isInteger(value)))return msg("Bitte einen Wert zwischen 1 und 5.000 einstellen.");
  if(locked(date))return msg("Diese Woche ist bereits abgeschlossen oder geschützt.");
  const item={id:crypto.randomUUID?.()||Date.now().toString(36),type,value,date,note,at:new Date().toISOString()};
- if(type==="run"&&Number($("runPace").value)>0)item.pace=Number($("runPace").value);
- d.activities.push(item);activityValue=1;updateActivityStepper();$("note").value="";$("runPace").value="";save();msg("Aktivität für heute gespeichert");
+ d.activities.push(item);activityValue=1;updateActivityStepper();$("note").value="";save();msg("Aktivität für heute gespeichert");
 };
-const oldUpdateStepper=updateActivityStepper;
-updateActivityStepper=function(){oldUpdateStepper();$("runMetrics").style.display=$("type").value==="run"?"block":"none";};
 const oldRenderActivities=renderActivities;
 renderActivities=function(){oldRenderActivities();const host=$("activities");if(!host)return;host.innerHTML+=d.sprintTests.slice().reverse().map(x=>`<div class="item"><div><b>Sprint ${x.distance} m · ${x.seconds.toFixed(2)} s</b><small>${safe(x.date)} · ${x.speed.toFixed(2)} m/s</small></div></div>`).join("");};
 const oldRender=render;
@@ -343,7 +338,6 @@ render=function(){oldRender();};
 function restoreSupabaseConfig(){
  try{const c=JSON.parse(localStorage.getItem(SB_CFG_KEY)||"null");if(c){$("sburl").value=c.url;$("sbkey").value=c.key;if(window.supabase){sbClient=window.supabase.createClient(c.url,c.key);sbClient.auth.getUser().then(({data})=>{sbUser=data.user;if(sbUser){sbStatus("Angemeldet: "+sbUser.email);sbPullState().catch(e=>sbStatus(e.message));}});}}}catch(_){}
 }
-document.querySelector("#type").addEventListener("change",()=>{setTimeout(()=>{$("runMetrics").style.display=$("type").value==="run"?"block":"none"},0)});
 ensureExtensions();restoreSupabaseConfig();
 
 </script></body></html>
