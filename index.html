@@ -294,10 +294,11 @@ async function sbPullState(){
   else if(confirm("Den lokalen Spielstand als Kontostand übernehmen? Der vorhandene Cloud-Spielstand wird dabei überschrieben.")){await sbSyncNow();}
   localStorage.setItem("aspantrank-active-user",sbUser.id);
  }else{
-  if(priorUser!==sbUser.id&&!confirm("Für dieses Konto gibt es noch keinen Cloud-Spielstand. Sollen die aktuell auf diesem Gerät gespeicherten Daten in dieses Konto importiert werden?")){d=fresh();}
-  const {error:re}=await sbClient.rpc("import_local_state_once",{payload:d});if(re)throw re;
+  // New account with no cloud save: start clean, never import this device's old local save.
+  d=fresh();
   localStorage.setItem("aspantrank-active-user",sbUser.id);
-  sbStatus("Erstimport abgeschlossen.");await sbSyncNow();
+  sbStatus("Neuer Cloud-Spielstand wird angelegt …");
+  await sbSyncNow();
  }
 }
 async function sbSyncNow(){
