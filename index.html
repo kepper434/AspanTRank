@@ -10,18 +10,40 @@
 .cardart{max-width:340px;margin:14px auto;padding:22px;border-radius:24px;border:2px solid var(--a,#789);background:linear-gradient(160deg,#233348,#0d131c 55%,#070a0f);box-shadow:0 0 40px -14px var(--a,#789);text-align:center}.cardart .medal{width:104px;height:116px;font-size:44px;margin:12px auto}.ovr{font-size:56px;font-weight:900;line-height:1.1}.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:18px}.attrs div{border-top:1px solid #567;padding-top:8px}.attrs b{display:block;font-size:19px}.notice{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
 .toast{display:none;position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;background:#dceeff;color:#06131b;padding:12px;border-radius:12px;font-weight:700;z-index:9}.up{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:12px;background:#05080df0;text-align:center;animation:in .3s}.up .medal{width:150px;height:168px;font-size:64px;animation:pop .7s}@keyframes pop{from{transform:scale(.3) rotate(-12deg)}70%{transform:scale(1.08)}}.win{color:var(--green);animation:pop .7s}@media(max-width:560px){.app{padding-left:12px;padding-right:12px}.three,#statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.three>.card:last-child:nth-child(odd){grid-column:1/-1}.card{padding:13px}.nav button{font-size:9px;min-width:0}.rankgrid{grid-template-columns:1fr}.attrs{gap:2px}.attrs b{font-size:16px}.cardart{padding:16px}.big{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}.medal:after{display:none}}
-</style></head><body><div class="app">
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script></head><body><div class="app">
 <header class="top"><div class="brand"><span class="logo">A</span>ASPANTRANK<div class="sub">FITNESS PROGRESSION</div></div><span class="badge" id="week"></span></header>
 <nav class="nav"><button class="active" data-page="dash">Dashboard</button><button data-page="train">Training</button><button data-page="ranks">Ränge</button><button data-page="player">Player Card</button><button data-page="stats">Statistiken</button><button data-page="profile">Profil</button></nav>
 <section class="page active" id="dash"><div class="grid"><div class="card"><div class="sub">AKTUELLER RANG</div><div class="row" style="justify-content:flex-start;margin:12px 0"><div id="rankicon"></div><div><div class="rank" id="rank">Rookie I</div><div class="muted" id="points">0 Rangpunkte</div></div></div><div class="row"><small class="muted">Fortschritt zur nächsten Stufe</small><b id="next">0 / 1</b></div><div class="bar"><span id="rankbar" style="width:0%"></span></div></div><div class="card"><div class="sub">WOCHENFORTSCHRITT</div><div class="big" id="weekpct">0%</div><div class="bar"><span id="weekbar" style="width:0%"></span></div><p class="muted" id="remaining">4 Ziele offen</p></div></div>
 <div class="three"><div class="card"><div class="big" id="gymtotal">0</div><div class="sub">GYM-EINHEITEN</div></div><div class="card"><div class="big" id="kmtotal">0</div><div class="sub">LAUFKILOMETER</div></div><div class="card"><div class="big" id="pointstotal">0</div><div class="sub">RANGPUNKTE</div></div></div>
 <div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
-<section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></select></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div><div class="field"><label for="note">Notiz (optional)</label><input class="input" id="note" maxlength="100" placeholder="z. B. Oberkörper, lockerer Lauf …"></div></div><button class="btn primary" style="width:100%;margin-top:16px" onclick="addActivity()">Aktivität speichern</button></div><div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
+<section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div><div class="field" id="runMetrics" style="display:none"><label for="runPace">Laufpace (Minuten pro Kilometer, z. B. 5.5)</label><input class="input" id="runPace" type="number" min="2" max="30" step="0.1" placeholder="z. B. 5.5"><small>Optional; nur echte gemessene Werte eintragen.</small></div>
+<div class="field"><label for="note">Notiz (optional)</label><input class="input" id="note" maxlength="100" placeholder="z. B. Oberkörper, lockerer Lauf …"></div></div><button class="btn primary" style="width:100%;margin-top:16px" onclick="addActivity()">Aktivität speichern</button>
+<div class="card" style="margin:12px 0 0;padding:12px"><h2>Lauf- und Sprinttests</h2><div class="form">
+<div class="field"><label for="sprintDistance">Sprintdistanz (m)</label><select class="input" id="sprintDistance"><option value="30">30 m</option><option value="60">60 m</option><option value="100" selected>100 m</option><option value="200">200 m</option></select></div>
+<div class="field"><label for="sprintSeconds">Zeit (Sekunden)</label><input class="input" id="sprintSeconds" type="number" min="1" max="600" step="0.01" placeholder="z. B. 14.20"></div></div>
+<button class="btn" onclick="addSprintTest()">Sprinttest speichern</button><p class="muted">Messwerte werden mit Datum gespeichert und fließen in SPD ein.</p></div></div><div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
 
 <section class="page" id="ranks"><h1>Rangübersicht</h1><p class="muted">20 Ränge mit fünf Unterstufen. Godlike ist ein eigenständiger Rang.</p><div class="rankgrid" id="ranklist"></div></section>
-<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>HLT</small></div><div><b>—</b><small>TGH</small></div><div><b>—</b><small>SPD</small></div></div></div><div class="notice">Die Player Card wird erst mit ausreichenden echten Trainingsdaten bewertet. Nicht messbare Attribute bleiben bewusst offen – keine erfundenen Werte.</div></section>
-<section class="page" id="stats"><h1>Statistiken</h1><div class="three" id="statsgrid"></div><div class="card"><h2>Wochenhistorie</h2><div id="history"></div></div></section>
-<section class="page" id="profile"><h1>Profil & Einstellungen</h1><div class="grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
+<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>HLT</small></div><div><b>—</b><small>TGH</small></div><div><b>—</b><small>SPD</small></div></div></div><div class="notice">Die Player Card wird erst mit ausreichenden echten Trainingsdaten bewertet. Nicht messbare Attribute bleiben bewusst offen – keine erfundenen Werte.<br><br><b>Transparente Berechnung (letzte sechs Monate):</b> STR = 70 % Kraftleistung aus Liegestützen/Klimmzügen relativ zu den vorhandenen Rang-Benchmarks + 30 % GymScore. END = 75 % Laufkilometer relativ zum Rang-Benchmark + 25 % Anzahl der Laufeinheiten. TGH = 70 % Erfolgswochenquote + 30 % aktive Trainingswochenquote. SPD = bester gemessener Sprint (10 s entsprechen 100) oder, falls kein Sprinttest vorliegt, beste erfasste Laufpace (3:00 min/km entsprechen 100). HLT = Mittelwert aus Ruhepuls-Score (100 − 2 × Abstand zum Referenzwert 50 bpm) und Schlaf-Score (8 h entsprechen 100); benötigt mindestens sechs echte Gesundheitsmessungen. Werte werden auf 0–100 begrenzt. OVR = gerundeter Mittelwert aller fünf Attribute. Diese Fitnessformeln sind keine medizinische Diagnose.</div>
+<button class="btn primary" onclick="exportPlayerCard()">Player Card als Bild exportieren</button></section>
+<section class="page" id="stats"><h1>Statistiken</h1><div class="three" id="statsgrid"></div><div class="card"><h2>Wochenhistorie</h2><div id="history"></div></div>
+<div class="card"><h2>Ranghistorie</h2><div id="rankHistory"></div></div>
+<div class="card"><h2>OVR- und Attributverlauf</h2><div id="ovrHistory"></div></div>
+<div class="card"><h2>Gesundheitsmessungen für HLT</h2><p class="muted">Nur selbst gemessene Werte. Diese Fitnesskennzahl ist keine medizinische Bewertung.</p>
+<div class="form"><div class="field"><label for="restingHr">Ruhepuls (bpm)</label><input class="input" id="restingHr" type="number" min="30" max="150" placeholder="z. B. 58"></div>
+<div class="field"><label for="sleepHours">Durchschnittlicher Schlaf (h)</label><input class="input" id="sleepHours" type="number" min="0" max="16" step="0.1" placeholder="z. B. 8"></div></div>
+<button class="btn" onclick="addHealthMeasurement()">Messung speichern</button><div id="healthMeasurements"></div></div></section>
+<section class="page" id="profile"><h1>Profil & Einstellungen</h1>
+<div class="card"><h2>Supabase-Konto & Gerätesynchronisierung</h2>
+<p class="muted">Mit E-Mail registrieren oder anmelden. Die App synchronisiert den Spielstand nach erfolgreicher Konfiguration mit deinem Supabase-Projekt.</p>
+<div class="form"><div class="field"><label for="sburl">Supabase Project URL</label><input class="input" id="sburl" type="url" placeholder="https://xxxx.supabase.co"></div>
+<div class="field"><label for="sbkey">Supabase Publishable / anon key</label><input class="input" id="sbkey" type="password" autocomplete="off" placeholder="Öffentlicher anon key"></div>
+<div class="field"><label for="authmail">E-Mail</label><input class="input" id="authmail" type="email" autocomplete="email"></div>
+<div class="field"><label for="authpass">Passwort</label><input class="input" id="authpass" type="password" autocomplete="current-password"></div></div>
+<div class="row" style="flex-wrap:wrap"><button class="btn primary" onclick="sbSignUp()">Registrieren</button><button class="btn" onclick="sbSignIn()">Anmelden</button><button class="btn ghost" onclick="sbSignOut()">Abmelden</button></div>
+<p class="muted" id="sbstatus">Nicht verbunden. Trage Projekt-URL und öffentlichen anon-Key ein.</p>
+<button class="btn ghost" onclick="sbSyncNow()">Jetzt synchronisieren</button>
+</div><div class="grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
 </div><div class="toast" id="toast"></div>
 <script>
 const ranks=[["Rookie",[1,2,3,4,5]],["Beginner",[6,7,8,9,10]],["Iron",[11,13,15,17,20]],["Bronze",[23,26,29,32,35]],["Silver",[38,41,44,47,50]],["Gold",[55,60,65,70,75]],["Platinum",[80,85,90,95,100]],["Emerald",[105,110,115,120,125]],["Sapphire",[130,135,140,145,150]],["Ruby",[155,160,165,170,175]],["Diamond",[180,185,190,195,200]],["Elite",[210,220,230,240,250]],["Master",[260,270,280,290,300]],["Grandmaster",[310,320,330,340,350]],["Champion",[360,370,380,390,400]],["Titan",[410,420,430,440,450]],["Legend",[460,470,480,490,500]],["Mythic",[510,525,540,555,570]],["Immortal",[585,600,615,630,645]],["Godlike",[780]]];
@@ -86,4 +108,235 @@ function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(n
 function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{if(file.size>5*1024*1024)throw 0;let x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.activities)||x.activities.length>20000)throw 0;if(confirm("Aktuellen Spielstand durch das Backup ersetzen?")){d=migrate(x);save();msg("Backup importiert")}}catch(_){msg("Ungültiges Backup")}e.target.value=""};r.readAsText(file)}
 addEventListener("storage",e=>{if(e.key===key){d=load();render()}});
 d=load();$("type").addEventListener("change",()=>{activityValue=1;updateActivityStepper()});$("valueMinus").addEventListener("click",()=>changeActivityValue(-1));$("valuePlus").addEventListener("click",()=>changeActivityValue(1));$("valueRange").addEventListener("input",e=>{let type=$("type").value;activityValue=Number(e.target.value);if(type!=="run")activityValue=Math.round(activityValue);$("valueDisplay").textContent=f(activityValue)});$("todayLabel").textContent="Eintrag für heute · "+new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});updateActivityStepper();render();
+
+// ASPANTRANK Erweiterung – additive Nachbesserung, bestehende Rangschwellen bleiben unverändert.
+const SB_CFG_KEY="aspantrank-supabase-config-v1";
+let sbClient=null, sbUser=null, sbBusy=false;
+function isoYearWeek(s){return wk(s).slice(0,4)}
+function calendarYear(s){return Number(String(s).slice(0,4))}
+function ensureExtensions(){
+ d.rankHistory??=[];d.ovrHistory??=[];d.healthMeasurements??=[];d.sprintTests??=[];d.plan??={};
+ d.sickYear??=new Date().getFullYear();d.sickLedger??={};
+ d.weeks=Object.fromEntries(Object.entries(d.weeks||{}).map(([k,v])=>[k,{...v,calendarYear:v.calendarYear||calendarYear(v.at||v.date||k.slice(0,4)+"-01-04"),snapshot:v.snapshot||d.plan?.[k]||null}]));
+}
+function addRankEvent(beforePoints,afterPoints,reason,week){
+ const a=rankAt(beforePoints),b=rankAt(afterPoints);
+ const label=x=>ranks[x.i][0]+(x.i===19?"":" "+["I","II","III","IV","V"][x.s]);
+ if(a.i!==b.i||a.s!==b.s){
+  d.rankHistory.push({id:crypto.randomUUID?.()||String(Date.now()),fromRank:label(a),toRank:label(b),fromPoints:beforePoints,toPoints:afterPoints,date:ymd(),reason,week});
+ }
+}
+function plan(k){
+ d.plan??={};
+ if(!d.plan[k]){
+  if(d.gymNext&&k>=d.gymNext.week){d.gymTarget=d.gymNext.v;delete d.gymNext}
+  const r=rankAt(d.points);
+  d.plan[k]={gym:d.gymTarget,run:run[r.i][r.s],push:push[r.i][r.s],pull:pull[r.i][r.s],createdAt:new Date().toISOString()};
+ }
+ return d.plan[k];
+}
+function evaluate(){
+ ensureExtensions();d.since??=monday();d.strikes??=0;
+ for(let m=d.since;m<monday();m=add(m,7)){
+  const k=wk(m);
+  if(d.weeks[k])continue;
+  const snapshot=plan(k),a=weekActs(k);
+  const gs=[["gym","Gym","Einheiten"],["run","Joggen","km"],["push","Liegestütze","Wdh."],["pull","Klimmzüge","Wdh."]].map(([t,n,u])=>({n,u,v:sum(a,t),t:snapshot[t]}));
+  const ok=gs.every(g=>g.v>=g.t),before=d.points;
+  let delta=0;
+  if(ok){d.strikes=0;delta=1;}
+  else {d.strikes=(d.strikes||0)+1;delta=-d.strikes;}
+  d.points=Math.max(0,before+delta);
+  const actual=d.points-before;
+  d.weeks[k]={status:ok?"success":"failed",delta:actual,points:d.points,calendarYear:calendarYear(m),snapshot:JSON.parse(JSON.stringify(snapshot)),evaluatedAt:new Date().toISOString(),penaltyStep:d.strikes};
+  addRankEvent(before,d.points,ok?"Erfolgreiche Woche":"Gescheiterte Woche",k);
+ }
+ plan(weekKey());store();
+}
+function sickLeave(){
+ ensureExtensions();
+ const k=weekKey(),year=calendarYear(ymd());
+ const used=Object.values(d.weeks).filter(w=>w.status==="sick"&&w.calendarYear===year).length;
+ if(d.weeks[k])return msg("Diese Woche wurde bereits abgeschlossen oder geschützt.");
+ if(used>=7)return msg("Alle sieben geschützten Wochen dieses Kalenderjahres sind verbraucht.");
+ if(confirm("Diese ISO-Kalenderwoche als Sick Leave schützen? Keine Punkteänderung; Strafzähler und Erfolgsserie bleiben eingefroren.")){
+  d.weeks[k]={status:"sick",delta:0,points:d.points,calendarYear:year,snapshot:JSON.parse(JSON.stringify(plan(k))),at:ymd(),evaluatedAt:new Date().toISOString()};
+  save();
+ }
+}
+async function changeTarget(){
+ const v=+$("gymtarget").value,mo=month();
+ if(v===d.gymTarget)return msg("Ziel ist bereits eingestellt.");
+ if(d.gymChanges.some(x=>x.month===mo))return msg("Dein Gym-Wochenziel kann nur einmal pro Kalendermonat angepasst werden.");
+ if(!confirm("Gilt ab der nächsten ISO-Kalenderwoche. Fortfahren?"))return;
+ let effective=wk(add(monday(),7));
+ if(sbClient&&sbUser){
+  try{const {data,error}=await sbClient.rpc("change_gym_target",{new_target:v});if(error)throw error;effective=data.effective_week;}
+  catch(e){return msg("Server hat die Zieländerung abgelehnt: "+e.message)}
+ }
+ d.gymChanges.push({month:mo,from:d.gymTarget,to:v,at:new Date().toISOString(),effectiveWeek:effective});
+ d.gymNext={week:effective,v};save();
+}
+function addSprintTest(){
+ const distance=Number($("sprintDistance").value),seconds=Number($("sprintSeconds").value);
+ if(!(seconds>0&&seconds<=600))return msg("Bitte eine gültige Sprintzeit eintragen.");
+ const date=ymd();if(locked(date))return msg("Diese Woche ist bereits abgeschlossen oder geschützt.");
+ d.sprintTests.push({id:crypto.randomUUID?.()||String(Date.now()),date,distance,seconds,speed:distance/seconds,pace:seconds/(distance/1000),at:new Date().toISOString()});
+ $("sprintSeconds").value="";save();msg("Sprinttest gespeichert");
+}
+function addHealthMeasurement(){
+ const hr=Number($("restingHr").value),sleep=Number($("sleepHours").value);
+ if(!(hr>=30&&hr<=150&&sleep>=0&&sleep<=16))return msg("Bitte Ruhepuls und Schlafdauer gültig eintragen.");
+ d.healthMeasurements.push({id:crypto.randomUUID?.()||String(Date.now()),date:ymd(),restingHr:hr,sleepHours:sleep,at:new Date().toISOString()});
+ $("restingHr").value="";$("sleepHours").value="";save();msg("Gesundheitsmessung gespeichert");
+}
+function lastSixMonths(){const cutoff=add(ymd(),-183);return cutoff}
+function calcAttributes(){
+ const cutoff=lastSixMonths(),a=d.activities.filter(x=>x.date>=cutoff),tests=d.sprintTests.filter(x=>x.date>=cutoff),health=d.healthMeasurements.filter(x=>x.date>=cutoff);
+ const activeWeeks=[...new Set(a.map(x=>wk(x.date)))],weekRows=Object.entries(d.weeks).filter(([k,v])=>k>=wk(cutoff)&&v.status!=="sick");
+ const currentRank=rankAt(d.points),idx=currentRank.i,sub=currentRank.s;
+ const norm=(v,ref)=>Math.max(0,Math.min(100,v/Math.max(1,ref)*100));
+ const gymWeeks=weekRows.map(([k])=>Math.min(100,sum(weekActs(k),"gym")/4*100));
+ const gymScore=gymWeeks.length?gymWeeks.reduce((s,v)=>s+v,0)/gymWeeks.length:null;
+ const pushScore=norm(sum(a,"push"),push[idx][sub]*18),pullScore=norm(sum(a,"pull"),pull[idx][sub]*18);
+ const str=gymScore===null?null:Math.round(.7*((pushScore+pullScore)/2)+.3*gymScore);
+ const runKm=sum(a,"run"),endSessions=a.filter(x=>x.type==="run").length;
+ const end=gymScore===null||!endSessions?null:Math.round(.75*norm(runKm,run[idx][sub]*18)+.25*norm(endSessions,36));
+ const successes=weekRows.filter(([k,v])=>v.status==="success").length;
+ const tgh=weekRows.length?Math.round(.7*norm(successes,18)+.3*norm(activeWeeks.length,18)):null;
+ // SPD: use best valid timed sprint, or measured pace recorded on run activities. No synthetic default.
+ const paces=a.filter(x=>x.type==="run"&&Number(x.pace)>0).map(x=>Number(x.pace));
+ const bestSprint=tests.length?Math.min(...tests.map(x=>x.seconds/(x.distance/100))):null;
+ let spd=null;
+ if(bestSprint!==null)spd=Math.round(norm(25-bestSprint,25-10));
+ else if(paces.length)spd=Math.round(norm(12-Math.min(...paces),12-3));
+ // HLT: average of actual entered resting-pulse and sleep observations; require both data types.
+ let hlt=null;
+ if(health.length>=6){
+  const avgHr=health.reduce((s,x)=>s+x.restingHr,0)/health.length,avgSleep=health.reduce((s,x)=>s+x.sleepHours,0)/health.length;
+  const hrScore=Math.max(0,Math.min(100,100-Math.abs(avgHr-50)*2)),sleepScore=norm(avgSleep,8);
+  hlt=Math.round((hrScore+sleepScore)/2);
+ }
+ const attrs={STR:str,END:end,HLT:hlt,TGH:tgh,SPD:spd};
+ const sickWeeks=new Set(Object.entries(d.weeks).filter(([k,v])=>k>=wk(cutoff)&&v.status==="sick").map(([k])=>k));
+ const eligibleWeeks=new Set([...activeWeeks,...sickWeeks]);
+ const sufficient=Object.values(attrs).every(v=>Number.isFinite(v));
+ return {attrs,ovr:sufficient?Math.round(Object.values(attrs).reduce((s,v)=>s+v,0)/5):null,gymScore,cutoff,activeWeeks:activeWeeks.length,unlockWeeks:eligibleWeeks.size};
+}
+function renderCard(label){
+ ensureExtensions();
+ $("cardname").textContent=d.name.toUpperCase();$("cardrank").textContent=label;
+ const c=calcAttributes(),vals=document.querySelectorAll(".attrs b"),box=document.querySelector(".notice");
+ const oldest=d.activities.map(x=>x.date).filter(x=>x>=c.cutoff).sort()[0];
+ const days=oldest?Math.floor((day(ymd())-day(oldest))/864e5):0;
+ const unlock=c.unlockWeeks>=18&&days>=180;
+ ["STR","END","HLT","TGH","SPD"].forEach((key,i)=>vals[i].textContent=unlock&&c.attrs[key]!==null?c.attrs[key]:"—");
+ document.querySelector(".ovr").textContent=unlock&&c.ovr!==null?c.ovr:"—";
+ box.textContent=unlock?(c.ovr===null?"Datengrundlage vorhanden, aber mindestens ein Attribut benötigt noch echte Messdaten.":"OVR "+c.ovr+" · Sechsmonatsfenster."):("Freischaltung: "+Math.min(99,Math.floor(Math.min(c.unlockWeeks/18,days/180)*100))+" % · "+c.unlockWeeks+"/18 anrechenbaren Wochen (inkl. Sick Leave). Sick-Leave-Wochen werden nicht als Verzögerung gewertet.");
+ if(unlock&&c.ovr!==null){
+  const last=d.ovrHistory[d.ovrHistory.length-1];
+  if(!last||last.date!==ymd())d.ovrHistory.push({date:ymd(),ovr:c.ovr,attrs:c.attrs});
+ }
+}
+function renderStats(){
+ ensureExtensions();
+ const all=Object.entries(d.weeks).sort(([a],[b])=>a.localeCompare(b)),active=all.filter(([k,v])=>v.status!=="sick");
+ let cur=0,best=0;for(const [,v] of active){if(v.status==="success"){cur++;best=Math.max(best,cur)}else if(v.status==="failed")cur=0;}
+ const c=s=>all.filter(x=>x[1].status===s).length;
+ const six=calcAttributes(),sixWeeks=active.filter(([k])=>k>=wk(six.cutoff));
+ const gymVals=sixWeeks.map(([k])=>Math.min(100,sum(weekActs(k),"gym")/4*100));
+ const gymAvg=gymVals.length?Math.round(gymVals.reduce((s,v)=>s+v,0)/gymVals.length):null;
+ $("statsgrid").innerHTML=[["Gym-Einheiten",sum(d.activities,"gym")],["Laufkilometer",f(sum(d.activities,"run"))],["Liegestütze",f(sum(d.activities,"push"))],["Klimmzüge",f(sum(d.activities,"pull"))],["Erfolgreiche Wochen",c("success")],["Gescheiterte Wochen",c("failed")],["Aktuelle Erfolgsserie",cur],["Längste Erfolgsserie",best],["Gym-Durchschnitt (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["GymScore (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["Aktueller OVR",six.ovr===null?"—":six.ovr],["Sprinttests",d.sprintTests.length]].map(x=>`<div class="card"><div class="big">${x[1]}</div><div class="sub">${x[0]}</div></div>`).join("");
+ const p=all.map(x=>x[1].points??0),mx=Math.max(1,...p);
+ $("history").innerHTML=(p.length>1?`<svg viewBox="0 0 300 80" width="100%" aria-label="Rangpunkteverlauf"><polyline fill="none" stroke="#8bd5ff" stroke-width="2" points="${p.map((v,i)=>i*300/(p.length-1)+","+(76-v/mx*72)).join(" ")}"/></svg>`:"")+(all.slice().reverse().map(([k,v])=>`<div class="item"><b>${k}</b><span class="badge">${{success:"Erfolgreich",failed:"Nicht erreicht",sick:"Sick Leave"}[v.status]} ${v.delta>0?"+":""}${v.delta||""}</span></div>`).join("")||"<p class='muted'>Noch keine abgeschlossene Woche.</p>");
+ $("rankHistory").innerHTML=d.rankHistory.slice().reverse().map(x=>`<div class="item"><div><b>${safe(x.fromRank)} → ${safe(x.toRank)}</b><small>${safe(x.date)} · ${safe(x.reason)} · ${safe(x.week)}</small></div><span class="badge">${x.fromPoints} → ${x.toPoints}</span></div>`).join("")||"<p class='muted'>Noch keine Rangänderung.</p>";
+ const hist=d.ovrHistory.slice(-26);
+ $("ovrHistory").innerHTML=hist.length?`<div class="list">${hist.slice().reverse().map(x=>`<div class="item"><b>${safe(x.date)}</b><span class="badge">OVR ${x.ovr} · ${Object.entries(x.attrs).map(([k,v])=>k+" "+(v??"—")).join(" / ")}</span></div>`).join("")}</div>`:"<p class='muted'>Noch keine freigeschalteten OVR-Messpunkte.</p>";
+ $("healthMeasurements").innerHTML=d.healthMeasurements.slice(-5).reverse().map(x=>`<div class="item"><span>${safe(x.date)}</span><b>${x.restingHr} bpm · ${x.sleepHours} h</b></div>`).join("");
+}
+function migrate(x){
+ const o={...fresh(),...x},date=s=>/^\d{4}-\d\d-\d\d$/.test(s),num=v=>Number.isFinite(+v)&&+v>0,seen=new Set();
+ delete o.foods;delete o.nutrition;delete o.foodLog;delete o.meals;delete o.targets;
+ o.version=3;o.points=Math.max(0,Math.floor(+o.points||0));o.name=String(o.name||"Athlet").slice(0,24);
+ o.gymTarget=Math.min(6,Math.max(1,Math.round(+o.gymTarget)||4));
+ o.activities=(Array.isArray(o.activities)?o.activities:[]).filter(a=>a&&["gym","run","push","pull"].includes(a.type)&&date(a.date)&&num(a.value)).map(a=>{let id=String(a.id||Date.now()).replace(/[^\w-]/g,"")||"a";while(seen.has(id))id+="x";seen.add(id);return {...a,id,value:+a.value,at:String(a.at||a.date),note:String(a.note||"")}});
+ o.weeks=Object.fromEntries(Object.entries(o.weeks||{}).filter(([k,v])=>/^\d{4}-W\d\d$/.test(k)&&["success","failed","sick"].includes(v?.status)).map(([k,v])=>[k,{...v,delta:+v.delta||0,points:+v.points||0,calendarYear:v.calendarYear||Number(k.slice(0,4))}]));
+ o.rankHistory=Array.isArray(o.rankHistory)?o.rankHistory:[];o.ovrHistory=Array.isArray(o.ovrHistory)?o.ovrHistory:[];o.healthMeasurements=Array.isArray(o.healthMeasurements)?o.healthMeasurements:[];o.sprintTests=Array.isArray(o.sprintTests)?o.sprintTests:[];
+ o.gymChanges=Array.isArray(o.gymChanges)?o.gymChanges:[];o.plan=o.plan||{};return o;
+}
+function sbStatus(t){$("sbstatus").textContent=t}
+function sbConfig(){
+ const url=$("sburl").value.trim(),key=$("sbkey").value.trim();
+ if(!url||!key)throw new Error("Supabase URL und öffentlicher anon-Key fehlen.");
+ localStorage.setItem(SB_CFG_KEY,JSON.stringify({url,key}));
+ if(!window.supabase)throw new Error("Supabase-JS konnte nicht geladen werden.");
+ sbClient=window.supabase.createClient(url,key);return sbClient;
+}
+async function sbSignUp(){
+ try{const c=sbConfig(),email=$("authmail").value.trim(),password=$("authpass").value;if(!email||password.length<8)throw new Error("E-Mail und Passwort (mindestens 8 Zeichen) eingeben.");
+ const {data,error}=await c.auth.signUp({email,password});if(error)throw error;sbUser=data.user;sbStatus(data.session?"Registriert und angemeldet.":"Registrierung gestartet. Bitte E-Mail bestätigen.");if(data.session)await sbPullState();
+ }catch(e){sbStatus("Fehler: "+e.message)}
+}
+async function sbSignIn(){
+ try{const c=sbConfig(),{data,error}=await c.auth.signInWithPassword({email:$("authmail").value.trim(),password:$("authpass").value});if(error)throw error;sbUser=data.user;sbStatus("Angemeldet: "+sbUser.email);await sbPullState();}
+ catch(e){sbStatus("Anmeldung fehlgeschlagen: "+e.message)}
+}
+async function sbSignOut(){if(!sbClient)return;await sbClient.auth.signOut();sbUser=null;sbStatus("Abgemeldet.");}
+async function sbPullState(){
+ if(!sbClient||!sbUser)return;
+ const priorUser=localStorage.getItem("aspantrank-active-user");
+ const {data,error}=await sbClient.from("app_state").select("state,updated_at").eq("user_id",sbUser.id).maybeSingle();if(error)throw error;
+ if(data?.state){
+  // Never compare another account's local timestamp with this account's cloud data.
+  if(priorUser!==sbUser.id){d=migrate(data.state);store();render();localStorage.setItem("aspantrank-active-user",sbUser.id);sbStatus("Persönlicher Cloud-Spielstand geladen.");return;}
+  const localAt=Number(localStorage.getItem("aspantrank-local-updated")||0),remoteAt=Date.parse(data.updated_at||0);
+  if(!localAt||remoteAt>localAt){d=migrate(data.state);store();render();sbStatus("Cloud-Spielstand geladen.");}
+  else if(confirm("Den lokalen Spielstand als Kontostand übernehmen? Der vorhandene Cloud-Spielstand wird dabei überschrieben.")){await sbSyncNow();}
+  localStorage.setItem("aspantrank-active-user",sbUser.id);
+ }else{
+  if(priorUser!==sbUser.id&&!confirm("Für dieses Konto gibt es noch keinen Cloud-Spielstand. Sollen die aktuell auf diesem Gerät gespeicherten Daten in dieses Konto importiert werden?")){d=fresh();}
+  const {error:re}=await sbClient.rpc("import_local_state_once",{payload:d});if(re)throw re;
+  localStorage.setItem("aspantrank-active-user",sbUser.id);
+  sbStatus("Erstimport abgeschlossen.");await sbSyncNow();
+ }
+}
+async function sbSyncNow(){
+ if(!sbClient||!sbUser){try{sbConfig();const {data}=await sbClient.auth.getUser();sbUser=data.user;}catch(e){sbStatus(e.message);return}}
+ if(!sbUser)return sbStatus("Bitte zuerst anmelden.");
+ if(sbBusy)return;sbBusy=true;
+ try{ensureExtensions();const {error:profileError}=await sbClient.from("profiles").upsert({user_id:sbUser.id,display_name:d.name,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(profileError)throw profileError;
+ const {error}=await sbClient.from("app_state").upsert({user_id:sbUser.id,state:d,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)throw error;localStorage.setItem("aspantrank-local-updated",String(Date.now()));localStorage.setItem("aspantrank-active-user",sbUser.id);sbStatus("Synchronisiert · "+new Date().toLocaleString("de-DE"));}catch(e){sbStatus("Synchronisierung fehlgeschlagen: "+e.message)}finally{sbBusy=false}
+}
+async function sbUpdateGymTarget(v){
+ if(!sbClient||!sbUser)return;
+ const {data,error}=await sbClient.rpc("change_gym_target",{new_target:v});if(error)throw error;
+}
+function exportPlayerCard(){
+ const node=document.querySelector(".cardart");
+ if(!window.html2canvas)return msg("Bildexport-Bibliothek nicht geladen.");
+ window.html2canvas(node,{backgroundColor:"#080d14",scale:3,useCORS:true}).then(canvas=>{const a=document.createElement("a");a.download="ASPANTRANK-PlayerCard-"+ymd()+".png";a.href=canvas.toDataURL("image/png");a.click();}).catch(()=>msg("Player-Card-Export fehlgeschlagen."));
+}
+const originalStore=store;
+store=function(){localStorage.setItem("aspantrank-local-updated",String(Date.now()));originalStore();if(sbClient&&sbUser)sbSyncNow();};
+const originalAddActivity=addActivity;
+addActivity=function(){
+ const type=$("type").value,value=type==="gym"?1:activityValue,date=ymd(),note=$("note").value.trim().slice(0,100);
+ if(!(value>0&&value<=5000)||(["push","pull"].includes(type)&&!Number.isInteger(value)))return msg("Bitte einen Wert zwischen 1 und 5.000 einstellen.");
+ if(locked(date))return msg("Diese Woche ist bereits abgeschlossen oder geschützt.");
+ const item={id:crypto.randomUUID?.()||Date.now().toString(36),type,value,date,note,at:new Date().toISOString()};
+ if(type==="run"&&Number($("runPace").value)>0)item.pace=Number($("runPace").value);
+ d.activities.push(item);activityValue=1;updateActivityStepper();$("note").value="";$("runPace").value="";save();msg("Aktivität für heute gespeichert");
+};
+const oldUpdateStepper=updateActivityStepper;
+updateActivityStepper=function(){oldUpdateStepper();$("runMetrics").style.display=$("type").value==="run"?"block":"none";};
+const oldRenderActivities=renderActivities;
+renderActivities=function(){oldRenderActivities();const host=$("activities");if(!host)return;host.innerHTML+=d.sprintTests.slice().reverse().map(x=>`<div class="item"><div><b>Sprint ${x.distance} m · ${x.seconds.toFixed(2)} s</b><small>${safe(x.date)} · ${x.speed.toFixed(2)} m/s</small></div></div>`).join("");};
+const oldRender=render;
+render=function(){oldRender();};
+function restoreSupabaseConfig(){
+ try{const c=JSON.parse(localStorage.getItem(SB_CFG_KEY)||"null");if(c){$("sburl").value=c.url;$("sbkey").value=c.key;if(window.supabase){sbClient=window.supabase.createClient(c.url,c.key);sbClient.auth.getUser().then(({data})=>{sbUser=data.user;if(sbUser){sbStatus("Angemeldet: "+sbUser.email);sbPullState().catch(e=>sbStatus(e.message));}});}}}catch(_){}
+}
+document.querySelector("#type").addEventListener("change",()=>{setTimeout(()=>{$("runMetrics").style.display=$("type").value==="run"?"block":"none"},0)});
+ensureExtensions();restoreSupabaseConfig();
+
 </script></body></html>
