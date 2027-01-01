@@ -15,26 +15,20 @@
 <nav class="nav"><button class="active" data-page="dash">Dashboard</button><button data-page="train">Training</button><button data-page="ranks">Ränge</button><button data-page="player">Player Card</button><button data-page="stats">Statistiken</button><button data-page="profile">Profil</button></nav>
 <section class="page active" id="dash"><div class="grid"><div class="card"><div class="sub">AKTUELLER RANG</div><div class="row" style="justify-content:flex-start;margin:12px 0"><div id="rankicon"></div><div><div class="rank" id="rank">Rookie I</div><div class="muted" id="points">0 Rangpunkte</div></div></div><div class="row"><small class="muted">Fortschritt zur nächsten Stufe</small><b id="next">0 / 1</b></div><div class="bar"><span id="rankbar" style="width:0%"></span></div></div><div class="card"><div class="sub">WOCHENFORTSCHRITT</div><div class="big" id="weekpct">0%</div><div class="bar"><span id="weekbar" style="width:0%"></span></div><p class="muted" id="remaining">4 Ziele offen</p></div></div>
 <div class="three"><div class="card"><div class="big" id="gymtotal">0</div><div class="sub">GYM-EINHEITEN</div></div><div class="card"><div class="big" id="kmtotal">0</div><div class="sub">LAUFKILOMETER</div></div><div class="card"><div class="big" id="pointstotal">0</div><div class="sub">RANGPUNKTE</div></div></div>
-<div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
+<div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div><p class="muted">Wochenpunkte: Alle vier Ziele müssen erreicht sein. 25 % über jedem Ziel = 2 Punkte, 50 % = 3, 75 % = 4, 100 % = 5. Werden nur einzelne Ziele übertroffen, gibt es keinen Bonus.</p></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
 <section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div><div class="field" id="runMetrics" style="display:none"><label for="runPace">Laufpace (Minuten pro Kilometer, z. B. 5.5)</label><input class="input" id="runPace" type="number" min="2" max="30" step="0.1" placeholder="z. B. 5.5"><small>Optional; nur echte gemessene Werte eintragen.</small></div>
 <div class="field"><label for="note">Notiz (optional)</label><input class="input" id="note" maxlength="100" placeholder="z. B. Oberkörper, lockerer Lauf …"></div></div><button class="btn primary" style="width:100%;margin-top:16px" onclick="addActivity()">Aktivität speichern</button>
-<div class="card" style="margin:12px 0 0;padding:12px"><h2>Lauf- und Sprinttests</h2><div class="form">
-<div class="field"><label for="sprintDistance">Sprintdistanz (m)</label><select class="input" id="sprintDistance"><option value="30">30 m</option><option value="60">60 m</option><option value="100" selected>100 m</option><option value="200">200 m</option></select></div>
-<div class="field"><label for="sprintSeconds">Zeit (Sekunden)</label><input class="input" id="sprintSeconds" type="number" min="1" max="600" step="0.01" placeholder="z. B. 14.20"></div></div>
-<button class="btn" onclick="addSprintTest()">Sprinttest speichern</button><p class="muted">Messwerte werden mit Datum gespeichert und fließen in SPD ein.</p></div></div><div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
+<div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
 
-<section class="page" id="ranks"><h1>Rangübersicht</h1><p class="muted">20 Ränge mit fünf Unterstufen. Godlike ist ein eigenständiger Rang.</p><div class="rankgrid" id="ranklist"></div></section>
-<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>HLT</small></div><div><b>—</b><small>TGH</small></div><div><b>—</b><small>SPD</small></div></div></div><div class="notice">Die Player Card wird erst mit ausreichenden echten Trainingsdaten bewertet. Nicht messbare Attribute bleiben bewusst offen – keine erfundenen Werte.<br><br><b>Transparente Berechnung (letzte sechs Monate):</b> STR = 70 % Kraftleistung aus Liegestützen/Klimmzügen relativ zu den vorhandenen Rang-Benchmarks + 30 % GymScore. END = 75 % Laufkilometer relativ zum Rang-Benchmark + 25 % Anzahl der Laufeinheiten. TGH = 70 % Erfolgswochenquote + 30 % aktive Trainingswochenquote. SPD = bester gemessener Sprint (10 s entsprechen 100) oder, falls kein Sprinttest vorliegt, beste erfasste Laufpace (3:00 min/km entsprechen 100). HLT = Mittelwert aus Ruhepuls-Score (100 − 2 × Abstand zum Referenzwert 50 bpm) und Schlaf-Score (8 h entsprechen 100); benötigt mindestens sechs echte Gesundheitsmessungen. Werte werden auf 0–100 begrenzt. OVR = gerundeter Mittelwert aller fünf Attribute. Diese Fitnessformeln sind keine medizinische Diagnose.</div>
+<section class="page" id="ranks"><h1>Rangübersicht</h1><p class="muted">20 Ränge mit fünf Unterstufen. Tippe bei einem Rang auf Info, um die Wochenanforderungen zu sehen.</p><div class="rankgrid" id="ranklist"></div></section>
+<section class="page" id="player"><h1>Player Card</h1><div class="cardart"><div class="row"><b>ASPANTRANK</b><span class="badge" id="cardrank">ROOKIE I</span></div><div id="cardmedal"></div><div class="sub">OVR</div><div class="ovr">—</div><b id="cardname">ATHLET</b><div class="sub">PERSONAL FITNESS PROFILE</div><div class="attrs"><div><b>—</b><small>STR</small></div><div><b>—</b><small>END</small></div><div><b>—</b><small>TGH</small></div><div><b>—</b><small>SPD</small></div></div></div><div class="notice">Bewertung aus echten Trainingsdaten der letzten sechs Monate: STR aus Liegestützen, Klimmzügen und GymScore; END aus Laufkilometern und Laufeinheiten; TGH aus Erfolgs- und Trainingswochen; SPD aus tatsächlich erfasster Laufpace. OVR ist der Mittelwert der vier Attribute. Nicht messbare Werte bleiben offen.</div>
 <button class="btn primary" onclick="exportPlayerCard()">Player Card als Bild exportieren</button></section>
 <section class="page" id="stats"><h1>Statistiken</h1><div class="three" id="statsgrid"></div><div class="card"><h2>Wochenhistorie</h2><div id="history"></div></div>
 <div class="card"><h2>Ranghistorie</h2><div id="rankHistory"></div></div>
 <div class="card"><h2>OVR- und Attributverlauf</h2><div id="ovrHistory"></div></div>
-<div class="card"><h2>Gesundheitsmessungen für HLT</h2><p class="muted">Nur selbst gemessene Werte. Diese Fitnesskennzahl ist keine medizinische Bewertung.</p>
-<div class="form"><div class="field"><label for="restingHr">Ruhepuls (bpm)</label><input class="input" id="restingHr" type="number" min="30" max="150" placeholder="z. B. 58"></div>
-<div class="field"><label for="sleepHours">Durchschnittlicher Schlaf (h)</label><input class="input" id="sleepHours" type="number" min="0" max="16" step="0.1" placeholder="z. B. 8"></div></div>
-<button class="btn" onclick="addHealthMeasurement()">Messung speichern</button><div id="healthMeasurements"></div></div></section>
+</section>
 <section class="page" id="profile"><h1>Profil & Einstellungen</h1>
-<div class="card"><h2>Supabase-Konto & Gerätesynchronisierung</h2>
+<div class="card profile-cloud"><h2>Cloud-Synchronisierung</h2>
 <p class="muted">Mit E-Mail registrieren oder anmelden. Die App synchronisiert den Spielstand nach erfolgreicher Konfiguration mit deinem Supabase-Projekt.</p>
 <div class="form"><div class="field"><label for="sburl">Supabase Project URL</label><input class="input" id="sburl" type="url" placeholder="https://xxxx.supabase.co"></div>
 <div class="field"><label for="sbkey">Supabase Publishable / anon key</label><input class="input" id="sbkey" type="password" autocomplete="off" placeholder="Öffentlicher anon key"></div>
@@ -43,7 +37,7 @@
 <div class="row" style="flex-wrap:wrap"><button class="btn primary" onclick="sbSignUp()">Registrieren</button><button class="btn" onclick="sbSignIn()">Anmelden</button><button class="btn ghost" onclick="sbSignOut()">Abmelden</button></div>
 <p class="muted" id="sbstatus">Nicht verbunden. Trage Projekt-URL und öffentlichen anon-Key ein.</p>
 <button class="btn ghost" onclick="sbSyncNow()">Jetzt synchronisieren</button>
-</div><div class="grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
+</div><div class="grid profile-grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
 </div><div class="toast" id="toast"></div>
 <script>
 const ranks=[["Rookie",[1,2,3,4,5]],["Beginner",[6,7,8,9,10]],["Iron",[11,13,15,17,20]],["Bronze",[23,26,29,32,35]],["Silver",[38,41,44,47,50]],["Gold",[55,60,65,70,75]],["Platinum",[80,85,90,95,100]],["Emerald",[105,110,115,120,125]],["Sapphire",[130,135,140,145,150]],["Ruby",[155,160,165,170,175]],["Diamond",[180,185,190,195,200]],["Elite",[210,220,230,240,250]],["Master",[260,270,280,290,300]],["Grandmaster",[310,320,330,340,350]],["Champion",[360,370,380,390,400]],["Titan",[410,420,430,440,450]],["Legend",[460,470,480,490,500]],["Mythic",[510,525,540,555,570]],["Immortal",[585,600,615,630,645]],["Godlike",[780]]];
@@ -102,7 +96,15 @@ function addActivity(){let type=$("type").value,value=type==="gym"?1:activityVal
 
 const COL="aab4bf,5f6b78 f4f7fa,9aa7b4 8d939b,3f454d e8ad75,8a5228 e9eef5,8796a8 ffe58a,b8860b e6f4f7,7fa6b3 72f0b0,0f7a50 7fb4ff,1c4fc4 ff8095,a3102f d5fbff,58c6e8 b9a6ff,33265f ffd9a0,7d6a58 ff9ee0,8a1f70 ffc46b,c2410c c7d3dd,50697f fff0b0,d97706 d08cff,4c1d95 8ffff0,0e7490 fff7c2,ff9d2e".split(" ").map(c=>c.split(",").map(h=>"#"+h));
 const vars=i=>`--a:${COL[i][0]};--b:${COL[i][1]}`,medal=i=>`<div class="medal m${i%4}${i===19?" god":""}" style="${vars(i)}" aria-hidden="true">${i===19?"✦":ranks[i][0][0]}</div>`;
-function renderRanks(r){const R=["I","II","III","IV","V"];$("ranklist").innerHTML=ranks.map(([n,t],i)=>{let got=d.points>=t[0],cur=i===r.i&&(got||i===0);return `<div class="rankitem ${cur?"current":got?"":"locked"}" style="${vars(i)}"><div class="row">${medal(i)}<b>${n}</b><span class="badge">${cur?"Aktuell":got?"Erreicht":"Gesperrt"}</span></div><div class="subs">${t.map((v,s)=>`<span class="${d.points>=v?"on":""}">${i===19?"":R[s]+"<br>"}${v}</span>`).join("")}</div>${cur?`<div class="bar"><span style="width:${$("rankbar").style.width}"></span></div>`:""}</div>`}).join("")}
+function renderRanks(r){
+ const R=["I","II","III","IV","V"];
+ $("ranklist").innerHTML=ranks.map(([n,t],i)=>{
+  let got=d.points>=t[0],cur=i===r.i&&(got||i===0);
+  const info=i===19?`<p><b>Godlike</b> · ${t[0]} Rangpunkte<br>Gym: ${d.gymTarget} Einheiten · Joggen: ${run[i][0]} km · Liegestütze: ${push[i][0]} · Klimmzüge: ${pull[i][0]}</p>`:
+   t.map((v,j)=>`<p><b>${n} ${R[j]}</b> · ${v} Rangpunkte<br>Gym: ${d.gymTarget} Einheiten · Joggen: ${run[i][j]} km · Liegestütze: ${push[i][j]} · Klimmzüge: ${pull[i][j]}</p>`).join("");
+  return `<div class="rankitem ${cur?"current":got?"":"locked"}" style="${vars(i)}"><div class="row">${medal(i)}<b>${n}</b><span class="badge">${cur?"Aktuell":got?"Erreicht":"Gesperrt"}</span></div><div class="subs">${t.map((v,j)=>`<span class="${d.points>=v?"on":""}">${i===19?"":R[j]+"<br>"}${v}</span>`).join("")}</div><details class="rankinfo"><summary>ⓘ Info – Anforderungen ansehen</summary><div>${info}</div></details>${cur?`<div class="bar"><span style="width:${$("rankbar").style.width}"></span></div>`:""}</div>`;
+ }).join("");
+}
 function celebrate(r,label){let n=ranks.slice(0,r.i).reduce((s,x)=>s+x[1].length,0)+r.s;if(d.seen!==undefined&&n>d.seen){let e=document.createElement("div");e.className="up";e.setAttribute("role","dialog");e.innerHTML=medal(r.i)+`<h1>Rangaufstieg</h1><b>${label}</b><button class="btn primary">Weiter</button>`;e.querySelector("button").onclick=()=>e.remove();document.body.append(e);e.querySelector("button").focus()}if(d.seen!==n){d.seen=n;store()}}
 function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="aspantrank-backup-"+ymd()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{if(file.size>5*1024*1024)throw 0;let x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.activities)||x.activities.length>20000)throw 0;if(confirm("Aktuellen Spielstand durch das Backup ersetzen?")){d=migrate(x);save();msg("Backup importiert")}}catch(_){msg("Ungültiges Backup")}e.target.value=""};r.readAsText(file)}
@@ -135,6 +137,13 @@ function plan(k){
  }
  return d.plan[k];
 }
+function weekAward(gs){
+ const complete=gs.every(g=>g.v>=g.t);
+ if(!complete)return {complete:false,points:0,minRatio:Math.min(...gs.map(g=>g.t>0?g.v/g.t:1))};
+ const minRatio=Math.min(...gs.map(g=>g.t>0?g.v/g.t:1));
+ const points=minRatio>=2?5:minRatio>=1.75?4:minRatio>=1.5?3:minRatio>=1.25?2:1;
+ return {complete:true,points,minRatio};
+}
 function evaluate(){
  ensureExtensions();d.since??=monday();d.strikes??=0;
  for(let m=d.since;m<monday();m=add(m,7)){
@@ -142,14 +151,14 @@ function evaluate(){
   if(d.weeks[k])continue;
   const snapshot=plan(k),a=weekActs(k);
   const gs=[["gym","Gym","Einheiten"],["run","Joggen","km"],["push","Liegestütze","Wdh."],["pull","Klimmzüge","Wdh."]].map(([t,n,u])=>({n,u,v:sum(a,t),t:snapshot[t]}));
-  const ok=gs.every(g=>g.v>=g.t),before=d.points;
+  const result=weekAward(gs),before=d.points;
   let delta=0;
-  if(ok){d.strikes=0;delta=1;}
+  if(result.complete){d.strikes=0;delta=result.points;}
   else {d.strikes=(d.strikes||0)+1;delta=-d.strikes;}
   d.points=Math.max(0,before+delta);
   const actual=d.points-before;
-  d.weeks[k]={status:ok?"success":"failed",delta:actual,points:d.points,calendarYear:calendarYear(m),snapshot:JSON.parse(JSON.stringify(snapshot)),evaluatedAt:new Date().toISOString(),penaltyStep:d.strikes};
-  addRankEvent(before,d.points,ok?"Erfolgreiche Woche":"Gescheiterte Woche",k);
+  d.weeks[k]={status:result.complete?"success":"failed",delta:actual,points:d.points,calendarYear:calendarYear(m),snapshot:JSON.parse(JSON.stringify(snapshot)),evaluatedAt:new Date().toISOString(),penaltyStep:d.strikes,awardPoints:result.points,minGoalRatio:result.minRatio};
+  addRankEvent(before,d.points,result.complete?`Erfolgreiche Woche (+${actual})`:"Gescheiterte Woche",k);
  }
  plan(weekKey());store();
 }
@@ -192,7 +201,7 @@ function addHealthMeasurement(){
 }
 function lastSixMonths(){const cutoff=add(ymd(),-183);return cutoff}
 function calcAttributes(){
- const cutoff=lastSixMonths(),a=d.activities.filter(x=>x.date>=cutoff),tests=d.sprintTests.filter(x=>x.date>=cutoff),health=d.healthMeasurements.filter(x=>x.date>=cutoff);
+ const cutoff=lastSixMonths(),a=d.activities.filter(x=>x.date>=cutoff);
  const activeWeeks=[...new Set(a.map(x=>wk(x.date)))],weekRows=Object.entries(d.weeks).filter(([k,v])=>k>=wk(cutoff)&&v.status!=="sick");
  const currentRank=rankAt(d.points),idx=currentRank.i,sub=currentRank.s;
  const norm=(v,ref)=>Math.max(0,Math.min(100,v/Math.max(1,ref)*100));
@@ -204,24 +213,13 @@ function calcAttributes(){
  const end=gymScore===null||!endSessions?null:Math.round(.75*norm(runKm,run[idx][sub]*18)+.25*norm(endSessions,36));
  const successes=weekRows.filter(([k,v])=>v.status==="success").length;
  const tgh=weekRows.length?Math.round(.7*norm(successes,18)+.3*norm(activeWeeks.length,18)):null;
- // SPD: use best valid timed sprint, or measured pace recorded on run activities. No synthetic default.
  const paces=a.filter(x=>x.type==="run"&&Number(x.pace)>0).map(x=>Number(x.pace));
- const bestSprint=tests.length?Math.min(...tests.map(x=>x.seconds/(x.distance/100))):null;
- let spd=null;
- if(bestSprint!==null)spd=Math.round(norm(25-bestSprint,25-10));
- else if(paces.length)spd=Math.round(norm(12-Math.min(...paces),12-3));
- // HLT: average of actual entered resting-pulse and sleep observations; require both data types.
- let hlt=null;
- if(health.length>=6){
-  const avgHr=health.reduce((s,x)=>s+x.restingHr,0)/health.length,avgSleep=health.reduce((s,x)=>s+x.sleepHours,0)/health.length;
-  const hrScore=Math.max(0,Math.min(100,100-Math.abs(avgHr-50)*2)),sleepScore=norm(avgSleep,8);
-  hlt=Math.round((hrScore+sleepScore)/2);
- }
- const attrs={STR:str,END:end,HLT:hlt,TGH:tgh,SPD:spd};
+ const spd=paces.length?Math.round(norm(12-Math.min(...paces),9)):null;
+ const attrs={STR:str,END:end,TGH:tgh,SPD:spd};
  const sickWeeks=new Set(Object.entries(d.weeks).filter(([k,v])=>k>=wk(cutoff)&&v.status==="sick").map(([k])=>k));
  const eligibleWeeks=new Set([...activeWeeks,...sickWeeks]);
  const sufficient=Object.values(attrs).every(v=>Number.isFinite(v));
- return {attrs,ovr:sufficient?Math.round(Object.values(attrs).reduce((s,v)=>s+v,0)/5):null,gymScore,cutoff,activeWeeks:activeWeeks.length,unlockWeeks:eligibleWeeks.size};
+ return {attrs,ovr:sufficient?Math.round(Object.values(attrs).reduce((s,v)=>s+v,0)/4):null,gymScore,cutoff,activeWeeks:activeWeeks.length,unlockWeeks:eligibleWeeks.size};
 }
 function renderCard(label){
  ensureExtensions();
@@ -230,13 +228,10 @@ function renderCard(label){
  const oldest=d.activities.map(x=>x.date).filter(x=>x>=c.cutoff).sort()[0];
  const days=oldest?Math.floor((day(ymd())-day(oldest))/864e5):0;
  const unlock=c.unlockWeeks>=18&&days>=180;
- ["STR","END","HLT","TGH","SPD"].forEach((key,i)=>vals[i].textContent=unlock&&c.attrs[key]!==null?c.attrs[key]:"—");
+ ["STR","END","TGH","SPD"].forEach((key,i)=>vals[i].textContent=unlock&&c.attrs[key]!==null?c.attrs[key]:"—");
  document.querySelector(".ovr").textContent=unlock&&c.ovr!==null?c.ovr:"—";
- box.textContent=unlock?(c.ovr===null?"Datengrundlage vorhanden, aber mindestens ein Attribut benötigt noch echte Messdaten.":"OVR "+c.ovr+" · Sechsmonatsfenster."):("Freischaltung: "+Math.min(99,Math.floor(Math.min(c.unlockWeeks/18,days/180)*100))+" % · "+c.unlockWeeks+"/18 anrechenbaren Wochen (inkl. Sick Leave). Sick-Leave-Wochen werden nicht als Verzögerung gewertet.");
- if(unlock&&c.ovr!==null){
-  const last=d.ovrHistory[d.ovrHistory.length-1];
-  if(!last||last.date!==ymd())d.ovrHistory.push({date:ymd(),ovr:c.ovr,attrs:c.attrs});
- }
+ box.textContent=unlock?(c.ovr===null?"Noch fehlen echte Trainingsdaten für mindestens ein Attribut.":"OVR "+c.ovr+" · Vier Attribute · Sechsmonatsfenster."):("Freischaltung: "+Math.min(99,Math.floor(Math.min(c.unlockWeeks/18,days/180)*100))+" % · "+c.unlockWeeks+"/18 anrechenbare Wochen (inkl. Sick Leave).");
+ if(unlock&&c.ovr!==null){const last=d.ovrHistory[d.ovrHistory.length-1];if(!last||last.date!==ymd())d.ovrHistory.push({date:ymd(),ovr:c.ovr,attrs:c.attrs});}
 }
 function renderStats(){
  ensureExtensions();
@@ -246,13 +241,13 @@ function renderStats(){
  const six=calcAttributes(),sixWeeks=active.filter(([k])=>k>=wk(six.cutoff));
  const gymVals=sixWeeks.map(([k])=>Math.min(100,sum(weekActs(k),"gym")/4*100));
  const gymAvg=gymVals.length?Math.round(gymVals.reduce((s,v)=>s+v,0)/gymVals.length):null;
- $("statsgrid").innerHTML=[["Gym-Einheiten",sum(d.activities,"gym")],["Laufkilometer",f(sum(d.activities,"run"))],["Liegestütze",f(sum(d.activities,"push"))],["Klimmzüge",f(sum(d.activities,"pull"))],["Erfolgreiche Wochen",c("success")],["Gescheiterte Wochen",c("failed")],["Aktuelle Erfolgsserie",cur],["Längste Erfolgsserie",best],["Gym-Durchschnitt (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["GymScore (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["Aktueller OVR",six.ovr===null?"—":six.ovr],["Sprinttests",d.sprintTests.length]].map(x=>`<div class="card"><div class="big">${x[1]}</div><div class="sub">${x[0]}</div></div>`).join("");
+ $("statsgrid").innerHTML=[["Gym-Einheiten",sum(d.activities,"gym")],["Laufkilometer",f(sum(d.activities,"run"))],["Liegestütze",f(sum(d.activities,"push"))],["Klimmzüge",f(sum(d.activities,"pull"))],["Erfolgreiche Wochen",c("success")],["Gescheiterte Wochen",c("failed")],["Aktuelle Erfolgsserie",cur],["Längste Erfolgsserie",best],["Gym-Durchschnitt (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["GymScore (6 Monate)",gymAvg===null?"—":gymAvg+"%"],["Aktueller OVR",six.ovr===null?"—":six.ovr]].map(x=>`<div class="card"><div class="big">${x[1]}</div><div class="sub">${x[0]}</div></div>`).join("");
  const p=all.map(x=>x[1].points??0),mx=Math.max(1,...p);
  $("history").innerHTML=(p.length>1?`<svg viewBox="0 0 300 80" width="100%" aria-label="Rangpunkteverlauf"><polyline fill="none" stroke="#8bd5ff" stroke-width="2" points="${p.map((v,i)=>i*300/(p.length-1)+","+(76-v/mx*72)).join(" ")}"/></svg>`:"")+(all.slice().reverse().map(([k,v])=>`<div class="item"><b>${k}</b><span class="badge">${{success:"Erfolgreich",failed:"Nicht erreicht",sick:"Sick Leave"}[v.status]} ${v.delta>0?"+":""}${v.delta||""}</span></div>`).join("")||"<p class='muted'>Noch keine abgeschlossene Woche.</p>");
  $("rankHistory").innerHTML=d.rankHistory.slice().reverse().map(x=>`<div class="item"><div><b>${safe(x.fromRank)} → ${safe(x.toRank)}</b><small>${safe(x.date)} · ${safe(x.reason)} · ${safe(x.week)}</small></div><span class="badge">${x.fromPoints} → ${x.toPoints}</span></div>`).join("")||"<p class='muted'>Noch keine Rangänderung.</p>";
  const hist=d.ovrHistory.slice(-26);
  $("ovrHistory").innerHTML=hist.length?`<div class="list">${hist.slice().reverse().map(x=>`<div class="item"><b>${safe(x.date)}</b><span class="badge">OVR ${x.ovr} · ${Object.entries(x.attrs).map(([k,v])=>k+" "+(v??"—")).join(" / ")}</span></div>`).join("")}</div>`:"<p class='muted'>Noch keine freigeschalteten OVR-Messpunkte.</p>";
- $("healthMeasurements").innerHTML=d.healthMeasurements.slice(-5).reverse().map(x=>`<div class="item"><span>${safe(x.date)}</span><b>${x.restingHr} bpm · ${x.sleepHours} h</b></div>`).join("");
+
 }
 function migrate(x){
  const o={...fresh(),...x},date=s=>/^\d{4}-\d\d-\d\d$/.test(s),num=v=>Number.isFinite(+v)&&+v>0,seen=new Set();
