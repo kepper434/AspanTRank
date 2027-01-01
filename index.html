@@ -15,7 +15,7 @@
 <nav class="nav"><button class="active" data-page="dash">Dashboard</button><button data-page="train">Training</button><button data-page="ranks">Ränge</button><button data-page="player">Player Card</button><button data-page="stats">Statistiken</button><button data-page="profile">Profil</button></nav>
 <section class="page active" id="dash"><div class="grid"><div class="card"><div class="sub">AKTUELLER RANG</div><div class="row" style="justify-content:flex-start;margin:12px 0"><div id="rankicon"></div><div><div class="rank" id="rank">Rookie I</div><div class="muted" id="points">0 Rangpunkte</div></div></div><div class="row"><small class="muted">Fortschritt zur nächsten Stufe</small><b id="next">0 / 1</b></div><div class="bar"><span id="rankbar" style="width:0%"></span></div></div><div class="card"><div class="sub">WOCHENFORTSCHRITT</div><div class="big" id="weekpct">0%</div><div class="bar"><span id="weekbar" style="width:0%"></span></div><p class="muted" id="remaining">4 Ziele offen</p></div></div>
 <div class="three"><div class="card"><div class="big" id="gymtotal">0</div><div class="sub">GYM-EINHEITEN</div></div><div class="card"><div class="big" id="kmtotal">0</div><div class="sub">LAUFKILOMETER</div></div><div class="card"><div class="big" id="pointstotal">0</div><div class="sub">RANGPUNKTE</div></div></div>
-<div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div><p class="muted">Wochenpunkte: Alle vier Ziele müssen erreicht sein. 25 % über jedem Ziel = 2 Punkte, 50 % = 3, 75 % = 4, 100 % = 5. Werden nur einzelne Ziele übertroffen, gibt es keinen Bonus.</p></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
+<div class="grid"><div class="card"><h2>Deine Wochenziele</h2><div id="goals"></div><p class="muted">Alle vier Ziele müssen erreicht sein. Gym ist nur ein Pflichtziel und zählt nicht für die Übererfüllung. Die drei anderen Ziele bestimmen den Bonus: 25 % mehr = 2, 50 % = 3, 75 % = 4, 100 % = 5 Punkte. Das Gym-Ziel begrenzt den Wochenbonus: 1 Gym-Einheit = max. 2 Punkte, 2 = max. 3, 3 = max. 4, 4 = max. 5. Unter dem eingestellten Gym-Ziel gilt die Woche als nicht erfüllt.</p></div><div class="card"><h2>SICK LEAVE</h2><div class="big" id="sick">7 / 7</div><p class="muted" id="sickused">0 Wochen verwendet</p><div class="bar"><span id="sickbar" style="width:0%;background:var(--green)"></span></div><button class="btn ghost" style="margin-top:14px" onclick="sickLeave()">Aktuelle Woche schützen</button><p class="muted">Krankheit und Verletzungen haben Vorrang. Geschützte Wochen erhalten keine Punkteänderung.</p></div></div></section>
 <section class="page" id="train"><h1>Training erfassen</h1><p class="muted">Trage deine heutige Leistung schnell und unkompliziert ein.</p><div class="grid"><div class="card"><h2>Aktivität hinzufügen</h2><div class="activity-form"><div class="field"><label for="type">Was hast du gemacht?</label><select class="input" id="type"><option value="gym">Gym-Einheit</option><option value="run">Joggen</option><option value="push">Liegestütze</option><option value="pull">Klimmzüge</option></div><div class="field" id="quantityField"><label id="quantityLabel">Anzahl</label><div class="stepper"><button type="button" id="valueMinus" aria-label="Wert verringern">−</button><output class="stepvalue" id="valueDisplay" aria-live="polite">1</output><button type="button" id="valuePlus" aria-label="Wert erhöhen">+</button></div><input class="value-range" id="valueRange" type="range" min="0" max="5000" step="1" value="1" aria-label="Trainingswert zwischen 0 und 5000 einstellen"><div class="range-labels"><span>0</span><span>2.500</span><span>5.000</span></div><div class="stephelp" id="stepHelp">Wert per Schieberegler oder + / − einstellen</div></div><div class="todayline"><span>◷</span><span id="todayLabel">Wird für heute gespeichert</span></div><div class="field" id="runMetrics" style="display:none"><label for="runPace">Laufpace (Minuten pro Kilometer, z. B. 5.5)</label><input class="input" id="runPace" type="number" min="2" max="30" step="0.1" placeholder="z. B. 5.5"><small>Optional; nur echte gemessene Werte eintragen.</small></div>
 <div class="field"><label for="note">Notiz (optional)</label><input class="input" id="note" maxlength="100" placeholder="z. B. Oberkörper, lockerer Lauf …"></div></div><button class="btn primary" style="width:100%;margin-top:16px" onclick="addActivity()">Aktivität speichern</button>
 <div class="card"><h2>Aktueller Wochenstand</h2><div id="trainGoals"></div></div></div><div class="card"><h2>Aktivitäten</h2><div class="list" id="activities"></div></div></section>
@@ -37,7 +37,7 @@
 <div class="row" style="flex-wrap:wrap"><button class="btn primary" onclick="sbSignUp()">Registrieren</button><button class="btn" onclick="sbSignIn()">Anmelden</button><button class="btn ghost" onclick="sbSignOut()">Abmelden</button></div>
 <p class="muted" id="sbstatus">Nicht verbunden. Trage Projekt-URL und öffentlichen anon-Key ein.</p>
 <button class="btn ghost" onclick="sbSyncNow()">Jetzt synchronisieren</button>
-</div><div class="grid profile-grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
+</div><div class="grid profile-grid"><div class="card"><h2>Spielerprofil</h2><div class="field"><label>Name</label><input class="input" id="playername" maxlength="24"></div><button class="btn primary" onclick="saveProfile()">Profil speichern</button><h2 style="margin-top:25px">Gym-Wochenziel</h2><select class="input" id="gymtarget"><option value="1">1 Gym-Einheit / Woche</option><option value="2">2 Gym-Einheiten / Woche</option><option value="3">3 Gym-Einheiten / Woche</option><option value="4">4 Gym-Einheiten / Woche (Maximum)</option></select><p class="muted" id="gymtargetinfo">Gym ist ein Pflichtziel, zählt aber nicht als Übererfüllung. Wochenbonus maximal: 2 Punkte bei 1 Einheit, 3 bei 2, 4 bei 3 und 5 bei 4 Gym-Einheiten. Wird das eingestellte Gym-Ziel verfehlt, gilt die Woche als nicht erfüllt.</p><p class="muted">Einmal pro Kalendermonat änderbar; gilt ab der nächsten Woche.</p><button class="btn" onclick="changeTarget()">Ziel ändern</button><p class="muted" id="changeinfo"></p></div><div class="card"><h2>Daten</h2><p class="muted">Dein Spielstand liegt nur auf diesem Gerät.</p><button class="btn ghost" onclick="backup()">Backup exportieren</button> <label class="btn ghost">Import<input hidden type="file" accept="application/json" onchange="restore(event)"></label><button class="btn danger" style="margin-top:14px" onclick="resetAll()">Lokale Daten löschen</button></div></div></section>
 </div><div class="toast" id="toast"></div>
 <script>
 const ranks=[["Rookie",[1,2,3,4,5]],["Beginner",[6,7,8,9,10]],["Iron",[11,13,15,17,20]],["Bronze",[23,26,29,32,35]],["Silver",[38,41,44,47,50]],["Gold",[55,60,65,70,75]],["Platinum",[80,85,90,95,100]],["Emerald",[105,110,115,120,125]],["Sapphire",[130,135,140,145,150]],["Ruby",[155,160,165,170,175]],["Diamond",[180,185,190,195,200]],["Elite",[210,220,230,240,250]],["Master",[260,270,280,290,300]],["Grandmaster",[310,320,330,340,350]],["Champion",[360,370,380,390,400]],["Titan",[410,420,430,440,450]],["Legend",[460,470,480,490,500]],["Mythic",[510,525,540,555,570]],["Immortal",[585,600,615,630,645]],["Godlike",[780]]];
@@ -55,7 +55,7 @@ function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||"")))return false
 const add=(s,n)=>{let x=day(s);x.setDate(x.getDate()+n);return ymd(x)},monday=(s=ymd())=>add(s,-((day(s).getDay()+6)%7));
 const sum=(a,t)=>a.filter(x=>x.type===t).reduce((s,x)=>s+x.value,0),closed=k=>["success","failed"].includes(d.weeks[k]?.status);
 function weekActs(k=weekKey()){return d.activities.filter(a=>wk(a.date)===k)}
-function plan(k){d.plan??={};if(!d.plan[k]){if(d.gymNext&&k>=d.gymNext.week){d.gymTarget=d.gymNext.v;delete d.gymNext}let r=rankAt(d.points);d.plan[k]={gym:d.gymTarget,run:run[r.i][r.s],push:push[r.i][r.s],pull:pull[r.i][r.s]}}return d.plan[k]}
+function plan(k){d.plan??={};if(!d.plan[k]){if(d.gymNext&&k>=d.gymNext.week){d.gymTarget=Math.min(4,Math.max(1,Number(d.gymNext.v)||4));delete d.gymNext}let r=rankAt(d.points);d.plan[k]={gym:d.gymTarget,run:run[r.i][r.s],push:push[r.i][r.s],pull:pull[r.i][r.s]}}return d.plan[k]}
 function goals(k=weekKey()){let p=plan(k),a=weekActs(k);return [["Gym","gym","Einheiten"],["Joggen","run","km"],["Liegestütze","push","Wdh."],["Klimmzüge","pull","Wdh."]].map(([n,t,u])=>({n,u,v:sum(a,t),t:p[t]}))}
 function evaluate(){d.since??=monday();d.strikes??=0;for(let m=d.since;m<monday();m=add(m,7)){let k=wk(m);if(d.weeks[k]&&d.weeks[k].status!=="sick")continue;if(d.weeks[k])continue;let ok=goals(k).every(g=>g.v>=g.t);d.strikes=ok?0:d.strikes+1;let before=d.points;d.points=Math.max(0,before+(ok?1:-d.strikes));d.weeks[k]={status:ok?"success":"failed",delta:d.points-before,points:d.points}}plan(weekKey());store()}
 function sickLeave(){let k=weekKey(),n=Object.keys(d.weeks).filter(x=>x.startsWith(k.slice(0,4))&&d.weeks[x].status==="sick").length;if(d.weeks[k])return msg("Diese Woche ist schon geschützt.");if(n>=7)return msg("Keine Krankheitswoche mehr verfügbar.");if(confirm("Diese Woche als Sick Leave schützen?")){d.weeks[k]={status:"sick",delta:0,points:d.points,at:ymd()};save()}}
@@ -81,7 +81,7 @@ let gym=valid.reduce((s,[k])=>s+Math.min(100,sum(weekActs(k),"gym")*25),0)/(vali
 let STR=.8*(sc(sum(a,"push"),push[r.i][r.s])+sc(sum(a,"pull"),pull[r.i][r.s]))/2+.2*gym,END=.8*sc(sum(a,"run"),run[r.i][r.s])+.2*Math.min(100,a.filter(x=>x.type==="run").length/36*100),TGH=.9*(.35*Math.min(100,streak/18*100)+.45*Math.min(100,ok/18*100)+.2*ok/(valid.length||1)*100)+.1*gym;
 [STR,END,null,TGH,null].forEach((v,i)=>vals[i].textContent=v===null?"—":Math.round(v));box.textContent="STR, END und TGH sind berechnet. Für HLT und SPD fehlen noch Bewertungsregeln, deshalb gibt es noch kein OVR."}
 function migrate(x){const o={...fresh(),...x},date=s=>/^\d{4}-\d\d-\d\d$/.test(s),num=v=>Number.isFinite(+v)&&+v>0,seen=new Set();delete o.foods;delete o.targets;
-o.version=2;o.points=Math.max(0,Math.floor(+o.points||0));o.name=String(o.name||"Athlet").slice(0,24);o.gymTarget=Math.min(6,Math.max(1,Math.round(+o.gymTarget)||4));
+o.version=2;o.points=Math.max(0,Math.floor(+o.points||0));o.name=String(o.name||"Athlet").slice(0,24);o.gymTarget=Math.min(4,Math.max(1,Math.round(+o.gymTarget)||4));
 o.activities=(Array.isArray(o.activities)?o.activities:[]).filter(a=>a&&["gym","run","push","pull"].includes(a.type)&&date(a.date)&&num(a.value)).map(a=>{let id=String(a.id).replace(/[^\w-]/g,"")||"a";while(seen.has(id))id+="x";seen.add(id);return {...a,id,value:+a.value,at:String(a.at||a.date),note:String(a.note||""),log:Array.isArray(a.log)?a.log:undefined}});
 o.weeks=Object.fromEntries(Object.entries(o.weeks||{}).filter(([k,v])=>/^\d{4}-W\d\d$/.test(k)&&["success","failed","sick"].includes(v?.status)).map(([k,v])=>[k,{...v,delta:+v.delta||0,points:+v.points||0}]));
 if(!Array.isArray(o.gymChanges))o.gymChanges=[];if(!date(o.since))delete o.since;return o}
@@ -109,7 +109,13 @@ function celebrate(r,label){let n=ranks.slice(0,r.i).reduce((s,x)=>s+x[1].length
 function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="aspantrank-backup-"+ymd()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{if(file.size>5*1024*1024)throw 0;let x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.activities)||x.activities.length>20000)throw 0;if(confirm("Aktuellen Spielstand durch das Backup ersetzen?")){d=migrate(x);save();msg("Backup importiert")}}catch(_){msg("Ungültiges Backup")}e.target.value=""};r.readAsText(file)}
 addEventListener("storage",e=>{if(e.key===key){d=load();render()}});
-d=load();$("type").addEventListener("change",()=>{activityValue=1;updateActivityStepper()});$("valueMinus").addEventListener("click",()=>changeActivityValue(-1));$("valuePlus").addEventListener("click",()=>changeActivityValue(1));$("valueRange").addEventListener("input",e=>{let type=$("type").value;activityValue=Number(e.target.value);if(type!=="run")activityValue=Math.round(activityValue);$("valueDisplay").textContent=f(activityValue)});$("todayLabel").textContent="Eintrag für heute · "+new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});updateActivityStepper();render();
+d=load();
+function updateGymTargetInfo(){
+ const v=Math.min(4,Math.max(1,Number($("gymtarget").value)||d.gymTarget||4));
+ $("gymtargetinfo").textContent=`Gym ist ein Pflichtziel und zählt nicht als Übererfüllung. Bei ${v} Gym-Einheit${v===1?"":"en"} pro Woche sind maximal ${Math.min(5,v+1)} Rangpunkte möglich. Das Gym-Ziel muss vollständig erreicht werden; bei weniger Einheiten gilt die Woche als nicht erfüllt.`;
+}
+$("gymtarget").addEventListener("change",updateGymTargetInfo);updateGymTargetInfo();
+$("type").addEventListener("change",()=>{activityValue=1;updateActivityStepper()});$("valueMinus").addEventListener("click",()=>changeActivityValue(-1));$("valuePlus").addEventListener("click",()=>changeActivityValue(1));$("valueRange").addEventListener("input",e=>{let type=$("type").value;activityValue=Number(e.target.value);if(type!=="run")activityValue=Math.round(activityValue);$("valueDisplay").textContent=f(activityValue)});$("todayLabel").textContent="Eintrag für heute · "+new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});updateActivityStepper();render();
 
 // ASPANTRANK Erweiterung – additive Nachbesserung, bestehende Rangschwellen bleiben unverändert.
 const SB_CFG_KEY="aspantrank-supabase-config-v1";
@@ -131,18 +137,23 @@ function addRankEvent(beforePoints,afterPoints,reason,week){
 function plan(k){
  d.plan??={};
  if(!d.plan[k]){
-  if(d.gymNext&&k>=d.gymNext.week){d.gymTarget=d.gymNext.v;delete d.gymNext}
+  if(d.gymNext&&k>=d.gymNext.week){d.gymTarget=Math.min(4,Math.max(1,Number(d.gymNext.v)||4));delete d.gymNext}
   const r=rankAt(d.points);
   d.plan[k]={gym:d.gymTarget,run:run[r.i][r.s],push:push[r.i][r.s],pull:pull[r.i][r.s],createdAt:new Date().toISOString()};
  }
  return d.plan[k];
 }
 function weekAward(gs){
+ const gym=gs.find(g=>g.t==="gym"||g.n==="Gym");
+ const other=gs.filter(g=>g!==gym);
  const complete=gs.every(g=>g.v>=g.t);
- if(!complete)return {complete:false,points:0,minRatio:Math.min(...gs.map(g=>g.t>0?g.v/g.t:1))};
- const minRatio=Math.min(...gs.map(g=>g.t>0?g.v/g.t:1));
- const points=minRatio>=2?5:minRatio>=1.75?4:minRatio>=1.5?3:minRatio>=1.25?2:1;
- return {complete:true,points,minRatio};
+ const minRatio=other.length?Math.min(...other.map(g=>g.t>0?g.v/g.t:1)):1;
+ if(!complete)return {complete:false,points:0,minRatio,gymTarget:gym?.t||4,cap:Math.min(5,(gym?.t||4)+1)};
+ // Only the three non-Gym goals determine overachievement. Gym is a required gate,
+ // and its weekly target sets the maximum award: target 1..4 => cap 2..5.
+ const tier=minRatio>=2?5:minRatio>=1.75?4:minRatio>=1.5?3:minRatio>=1.25?2:1;
+ const cap=Math.min(5,Math.max(2,(gym?.t||4)+1));
+ return {complete:true,points:Math.min(tier,cap),minRatio,gymTarget:gym?.t||4,cap};
 }
 function evaluate(){
  ensureExtensions();d.since??=monday();d.strikes??=0;
@@ -174,10 +185,10 @@ function sickLeave(){
  }
 }
 async function changeTarget(){
- const v=+$("gymtarget").value,mo=month();
+ const v=Math.min(4,Math.max(1,+$("gymtarget").value)),mo=month();
  if(v===d.gymTarget)return msg("Ziel ist bereits eingestellt.");
  if(d.gymChanges.some(x=>x.month===mo))return msg("Dein Gym-Wochenziel kann nur einmal pro Kalendermonat angepasst werden.");
- if(!confirm("Gilt ab der nächsten ISO-Kalenderwoche. Fortfahren?"))return;
+ if(!confirm(`Gilt ab der nächsten ISO-Kalenderwoche. Bei ${v} Gym-Einheiten pro Woche beträgt dein maximaler Wochenbonus ${Math.min(5,v+1)} Rangpunkte. Das Gym-Ziel muss vollständig erreicht werden, zählt aber nicht als Übererfüllung. Fortfahren?`))return;
  let effective=wk(add(monday(),7));
  if(sbClient&&sbUser){
   try{const {data,error}=await sbClient.rpc("change_gym_target",{new_target:v});if(error)throw error;effective=data.effective_week;}
@@ -253,7 +264,7 @@ function migrate(x){
  const o={...fresh(),...x},date=s=>/^\d{4}-\d\d-\d\d$/.test(s),num=v=>Number.isFinite(+v)&&+v>0,seen=new Set();
  delete o.foods;delete o.nutrition;delete o.foodLog;delete o.meals;delete o.targets;
  o.version=3;o.points=Math.max(0,Math.floor(+o.points||0));o.name=String(o.name||"Athlet").slice(0,24);
- o.gymTarget=Math.min(6,Math.max(1,Math.round(+o.gymTarget)||4));
+ o.gymTarget=Math.min(4,Math.max(1,Math.round(+o.gymTarget)||4));
  o.activities=(Array.isArray(o.activities)?o.activities:[]).filter(a=>a&&["gym","run","push","pull"].includes(a.type)&&date(a.date)&&num(a.value)).map(a=>{let id=String(a.id||Date.now()).replace(/[^\w-]/g,"")||"a";while(seen.has(id))id+="x";seen.add(id);return {...a,id,value:+a.value,at:String(a.at||a.date),note:String(a.note||"")}});
  o.weeks=Object.fromEntries(Object.entries(o.weeks||{}).filter(([k,v])=>/^\d{4}-W\d\d$/.test(k)&&["success","failed","sick"].includes(v?.status)).map(([k,v])=>[k,{...v,delta:+v.delta||0,points:+v.points||0,calendarYear:v.calendarYear||Number(k.slice(0,4))}]));
  o.rankHistory=Array.isArray(o.rankHistory)?o.rankHistory:[];o.ovrHistory=Array.isArray(o.ovrHistory)?o.ovrHistory:[];o.healthMeasurements=Array.isArray(o.healthMeasurements)?o.healthMeasurements:[];o.sprintTests=Array.isArray(o.sprintTests)?o.sprintTests:[];
