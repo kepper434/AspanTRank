@@ -10,7 +10,29 @@
 .cardart{max-width:340px;margin:14px auto;padding:22px;border-radius:24px;border:2px solid var(--a,#789);background:linear-gradient(160deg,#233348,#0d131c 55%,#070a0f);box-shadow:0 0 40px -14px var(--a,#789);text-align:center}.cardart .medal{width:104px;height:116px;font-size:44px;margin:12px auto}.ovr{font-size:56px;font-weight:900;line-height:1.1}.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:18px}.attrs div{border-top:1px solid #567;padding-top:8px}.attrs b{display:block;font-size:19px}.notice{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
 .toast{display:none;position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;background:#dceeff;color:#06131b;padding:12px;border-radius:12px;font-weight:700;z-index:9}.up{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:12px;background:#05080df0;text-align:center;animation:in .3s}.up .medal{width:150px;height:168px;font-size:64px;animation:pop .7s}@keyframes pop{from{transform:scale(.3) rotate(-12deg)}70%{transform:scale(1.08)}}.win{color:var(--green);animation:pop .7s}@media(max-width:560px){.app{padding-left:12px;padding-right:12px}.three,#statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.three>.card:last-child:nth-child(odd){grid-column:1/-1}.card{padding:13px}.nav button{font-size:9px;min-width:0}.rankgrid{grid-template-columns:1fr}.attrs{gap:2px}.attrs b{font-size:16px}.cardart{padding:16px}.big{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}.medal:after{display:none}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script></head><body><div class="app">
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><style id="carbon">
+:root{--bg:#06070a;--line:#ffffff17;--muted:#9aa6bb;--blue:#3d9bff;--violet:#a98bff;--glass:linear-gradient(160deg,#1c2232b8,#0c0f17a8)}
+body{background:radial-gradient(90% 45% at 0 0,#3d9bff2e,transparent 70%),radial-gradient(70% 40% at 100% 12%,#a98bff1f,transparent 70%),repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,#000a 0 3px,transparent 3px 6px),#0a0c10;background-attachment:fixed}
+h1,h2,.rank,.big,.ovr,.brand{font-family:"Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800}
+.card,.rankitem,.notice,.cardart,.glass{background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff14,0 10px 24px #0006;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.logo{background:linear-gradient(140deg,#3d9bff,#a98bff);color:#fff}
+.bar span{background:linear-gradient(90deg,var(--blue) 70%,var(--violet))}
+.primary{background:linear-gradient(135deg,#55a8ff,#2274e0);color:#fff;box-shadow:inset 0 -2px var(--violet)}
+.nav{background:#0a0d14c4;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.nav button.active{background:#3d9bff26;box-shadow:inset 0 2px var(--blue),inset 0 -1px var(--violet)}
+img.medal{background:none;clip-path:none;object-fit:contain}
+#ranks h1{margin:8px 0 6px;font-size:21px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px;border-radius:14px}
+.day{text-align:center;font-size:10px;line-height:1.35;color:var(--muted);padding:4px 0;border-radius:9px}
+.day b{display:block;font-size:17px;color:var(--text)}.day.today{background:#3d9bff33;box-shadow:inset 0 -2px var(--blue)}.day em{display:block;font-style:normal;color:var(--violet);font-weight:700}
+.now{display:flex;align-items:center;gap:10px;padding:6px 12px;margin:6px 0;border-radius:14px}.now .medal{width:46px;height:50px}.now div{flex:1}.now b{font-size:18px}
+#ranklist{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px}
+.tile{height:66px;padding:3px;border-radius:12px;color:var(--text);font:700 10px/1.2 system-ui;display:grid;justify-items:center;align-content:center;cursor:pointer}
+.tile .medal{width:38px;height:41px}.tile span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tile.locked img{filter:grayscale(.8) opacity(.45)}.tile.current{border-color:var(--blue);box-shadow:0 0 0 1px var(--violet),0 0 16px #3d9bff66}
+#rankdlg{width:min(92vw,420px);max-height:75vh;border:1px solid var(--line);border-radius:18px;background:#111623f5;color:var(--text)}#rankdlg::backdrop{background:#000a}
+@media(max-height:720px){.tile{height:54px}.tile .medal{width:28px;height:30px}#ranks h1{display:none}}
+</style></head><body><div class="app">
 <header class="top"><div class="brand"><span class="logo">A</span>ASPANTRANK<div class="sub">FITNESS PROGRESSION</div></div><span class="badge" id="week"></span></header>
 <nav class="nav"><button class="active" data-page="dash">Dashboard</button><button data-page="train">Training</button><button data-page="ranks">Ränge</button><button data-page="player">Player Card</button><button data-page="stats">Statistiken</button><button data-page="profile">Profil</button></nav>
 <section class="page active" id="dash"><div class="grid"><div class="card"><div class="sub">AKTUELLER RANG</div><div class="row" style="justify-content:flex-start;margin:12px 0"><div id="rankicon"></div><div><div class="rank" id="rank">Rookie I</div><div class="muted" id="points">0 Rangpunkte</div></div></div><div class="row"><small class="muted">Fortschritt zur nächsten Stufe</small><b id="next">0 / 1</b></div><div class="bar"><span id="rankbar" style="width:0%"></span></div></div><div class="card"><div class="sub">WOCHENFORTSCHRITT</div><div class="big" id="weekpct">0%</div><div class="bar"><span id="weekbar" style="width:0%"></span></div><p class="muted" id="remaining">4 Ziele offen</p></div></div>
@@ -95,15 +117,28 @@ function changeActivityValue(delta){let type=$("type").value;if(type==="gym")ret
 function addActivity(){let type=$("type").value,value=type==="gym"?1:activityValue,date=ymd(),note=$("note").value.trim().slice(0,100);if(!(value>0&&value<=5000)||(["push","pull"].includes(type)&&!Number.isInteger(value)))return msg("Bitte einen Wert zwischen 1 und 5.000 einstellen.");if(locked(date))return msg("Diese Woche ist bereits abgeschlossen oder geschützt.");let sig=[type,value,date,note].join();if(sig===addActivity.sig&&Date.now()-addActivity.t<2000)return;addActivity.sig=sig;addActivity.t=Date.now();d.activities.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type,value,date,note,at:new Date().toISOString()});activityValue=1;updateActivityStepper();$("note").value="";save();msg("Aktivität für heute gespeichert")}
 
 const COL="aab4bf,5f6b78 f4f7fa,9aa7b4 8d939b,3f454d e8ad75,8a5228 e9eef5,8796a8 ffe58a,b8860b e6f4f7,7fa6b3 72f0b0,0f7a50 7fb4ff,1c4fc4 ff8095,a3102f d5fbff,58c6e8 b9a6ff,33265f ffd9a0,7d6a58 ff9ee0,8a1f70 ffc46b,c2410c c7d3dd,50697f fff0b0,d97706 d08cff,4c1d95 8ffff0,0e7490 fff7c2,ff9d2e".split(" ").map(c=>c.split(",").map(h=>"#"+h));
-const vars=i=>`--a:${COL[i][0]};--b:${COL[i][1]}`,medal=i=>`<div class="medal m${i%4}${i===19?" god":""}" style="${vars(i)}" aria-hidden="true">${i===19?"✦":ranks[i][0][0]}</div>`;
+const vars=i=>`--a:${COL[i][0]};--b:${COL[i][1]}`,medal=i=>`<img class="medal" src="${badgePNG(i)}" alt="">`;
+const PNG={};
+function badgePNG(i){if(PNG[i])return PNG[i];const c=document.createElement("canvas");c.width=160;c.height=176;const x=c.getContext("2d"),
+hex=k=>{x.beginPath();[[80,4],[152,44],[152,128],[80,172],[8,128],[8,44]].forEach(([a,b],j)=>x[j?"lineTo":"moveTo"](80+(a-80)*k,88+(b-88)*k));x.closePath()},
+g=x.createLinearGradient(0,0,160,176);g.addColorStop(0,COL[i][0]);g.addColorStop(.55,COL[i][1]);g.addColorStop(1,COL[i][0]);
+hex(1);x.fillStyle=g;x.fill();hex(.82);x.fillStyle="#0b0e15";x.fill();hex(.72);x.strokeStyle=g;x.lineWidth=3;x.stroke();
+x.fillStyle=COL[i][0];x.textAlign="center";x.textBaseline="middle";x.font="900 62px system-ui";x.fillText(i===19?"✦":ranks[i][0][0],80,82);
+for(let p=0;p<=i%4;p++)x.fillRect(80-(i%4)*9+p*18-5,124,10,6);return PNG[i]=c.toDataURL("image/png")}
+const TURNIERE={2:"18:00",5:"18:00",6:"11:00"};
 function renderRanks(r){
- const R=["I","II","III","IV","V"];
- $("ranklist").innerHTML=ranks.map(([n,t],i)=>{
-  let got=d.points>=t[0],cur=i===r.i&&(got||i===0);
-  const info=i===19?`<p><b>Godlike</b> · ${t[0]} Rangpunkte<br>Gym: ${d.gymTarget} Einheiten · Joggen: ${run[i][0]} km · Liegestütze: ${push[i][0]} · Klimmzüge: ${pull[i][0]}</p>`:
-   t.map((v,j)=>`<p><b>${n} ${R[j]}</b> · ${v} Rangpunkte<br>Gym: ${d.gymTarget} Einheiten · Joggen: ${run[i][j]} km · Liegestütze: ${push[i][j]} · Klimmzüge: ${pull[i][j]}</p>`).join("");
-  return `<div class="rankitem ${cur?"current":got?"":"locked"}" style="${vars(i)}"><div class="row">${medal(i)}<b>${n}</b><span class="badge">${cur?"Aktuell":got?"Erreicht":"Gesperrt"}</span></div><div class="subs">${t.map((v,j)=>`<span class="${d.points>=v?"on":""}">${i===19?"":R[j]+"<br>"}${v}</span>`).join("")}</div><details class="rankinfo"><summary>ⓘ Info – Anforderungen ansehen</summary><div>${info}</div></details>${cur?`<div class="bar"><span style="width:${$("rankbar").style.width}"></span></div>`:""}</div>`;
- }).join("");
+ const R=["I","II","III","IV","V"],box=$("ranklist");
+ let head=$("rankhead");if(!head){head=document.createElement("div");head.id="rankhead";box.before(head);const p=$("ranks").querySelector("p.muted");if(p)p.remove();$("ranks").querySelector("h1").textContent="Rangliste und Turniere"}
+ const mo=new Date();mo.setHours(12,0,0,0);mo.setDate(mo.getDate()-(mo.getDay()+6)%7);
+ const acts=weekActs();
+ const days=["Mo","Di","Mi","Do","Fr","Sa","So"].map((n,k)=>{const x=new Date(mo);x.setDate(mo.getDate()+k);const key=ymd(x),done=acts.some(a=>a.date===key);
+  return `<div class="day ${key===ymd()?"today":""}">${n}${done?" ✓":""}<b>${x.getDate()}</b><em>${TURNIERE[k]||"–"}</em></div>`}).join("");
+ const next=ranks[r.i][1].find(v=>v>d.points)??ranks[r.i+1]?.[1][0];
+ head.innerHTML=`<div class="week glass">${days}</div><small>Violett: Turnierzeiten (Beispiele)</small><div class="now glass">${medal(r.i)}<div><b>${ranks[r.i][0]} ${r.i===19?"":R[r.s]||""}</b><br><small>${d.points} Rangpunkte${next?`, nächste Stufe bei ${next}`:""}</small><div class="bar"><span style="width:${$("rankbar").style.width}"></span></div></div></div>`;
+ box.innerHTML=ranks.map(([n,t],i)=>`<button class="tile glass ${i===r.i?"current":d.points>=t[0]?"":"locked"}" data-i="${i}" aria-label="${n}, ab ${t[0]} Punkten">${medal(i)}<span>${n}</span></button>`).join("");
+ box.onclick=e=>{const b=e.target.closest(".tile");if(!b)return;const i=+b.dataset.i,[n,t]=ranks[i];
+  let m=$("rankdlg");if(!m){m=document.createElement("dialog");m.id="rankdlg";document.body.append(m)}
+  m.innerHTML=`<h2>${n}</h2>`+t.map((v,j)=>`<p><b>${i===19?n:n+" "+R[j]}</b>: ${v} Punkte<br><small>Gym ${d.gymTarget}, Joggen ${run[i][j]??run[i][0]} km, Liegestütze ${push[i][j]??push[i][0]}, Klimmzüge ${pull[i][j]??pull[i][0]}</small></p>`).join("")+`<form method="dialog"><button class="btn primary">Schließen</button></form>`;m.showModal()};
 }
 function celebrate(r,label){let n=ranks.slice(0,r.i).reduce((s,x)=>s+x[1].length,0)+r.s;if(d.seen!==undefined&&n>d.seen){let e=document.createElement("div");e.className="up";e.setAttribute("role","dialog");e.innerHTML=medal(r.i)+`<h1>Rangaufstieg</h1><b>${label}</b><button class="btn primary">Weiter</button>`;e.querySelector("button").onclick=()=>e.remove();document.body.append(e);e.querySelector("button").focus()}if(d.seen!==n){d.seen=n;store()}}
 function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="aspantrank-backup-"+ymd()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
