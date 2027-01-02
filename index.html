@@ -425,6 +425,11 @@ new ResizeObserver(fit).observe(document.getElementById("ranks"));addEventListen
 #sh .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#sh .chips button{border-radius:14px;padding:11px 0;font-weight:600}
 #sh input{box-sizing:border-box;width:100%;margin-top:12px;padding:11px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1c;color:#fff;font-size:16px}
 #sh .save{width:100%;margin-top:14px;padding:16px;border-radius:24px;font-weight:700;font-size:17px;background:linear-gradient(90deg,#1e9bff,#6d4ee0,#b83ee8);box-shadow:0 0 22px #7c5cff77}
+#train>h1,#train>p,#sh header{display:none}
+#sh .p{padding:12px}#sh .tabs{margin:0 0 10px;border-radius:16px}#sh .tabs button{padding:6px 0;border-radius:16px}#sh .tabs svg{width:22px;height:22px}
+#sh .q .ic{display:none}#sh h2{font-size:19px}#sh small{font-size:13px}
+#sh .picker{height:120px;margin:8px 0}#sh .picker:before{top:39px;height:42px}#sh .wheel{height:120px;padding:40px 0}#sh .wheel .on{font-size:30px}#sh .unit{top:49px}
+#sh .chips button{padding:7px 0;border-radius:11px}#sh input{margin-top:8px;padding:8px 12px}#sh .save{margin-top:8px;padding:11px;border-radius:18px}
 </style><script>
 (()=>{
 const svg=p=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -433,11 +438,11 @@ run:["Joggen","Joggen","Wie weit bist du heute gelaufen?","km",[2,3,5,8,10],'<ci
 push:["Liegestütze","Liegestütze","Wie viele hast du heute geschafft?","Wdh.",[10,20,30,50,100],'<circle cx="18" cy="8" r="1.5"/><path d="M3 17l12-5 3 6M3 19h18"/>'],
 pull:["Klimmzüge","Klimmzüge","Wie viele hast du heute geschafft?","Wdh.",[3,5,8,10,15],'<path d="M4 21V3M20 21V3M4 6h16M9 6v5h6V6"/><circle cx="12" cy="14" r="2"/>']};
 const el=document.createElement("div");el.id="sh";const card=$("type").closest(".card");card.before(el);card.style.display="none";
-el.innerHTML=`<div class="p card"><header><span class="ic">${svg(T.gym[5])}</span><div><h2>Aktivität erfassen</h2><small>Trainingseinheit schnell eintragen</small></div></header><div class="tabs">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${svg(t[5])}${t[0]}</button>`).join("")}</div><div class="q"></div><div class="pk"></div><div class="chips"></div><input maxlength="100" placeholder="Notiz (optional)"><button class="save">✓ Aktivität speichern</button></div>`;
+el.innerHTML=`<div class="p card"><header><span class="ic">${svg(T.gym[5])}</span><div><h2>Aktivität erfassen</h2><small>Trainingseinheit schnell eintragen</small></div></header><div class="tabs">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${svg(t[5])}${t[0]}</button>`).join("")}</div><div class="q"></div><div data-pk></div><div class="chips"></div><input maxlength="100" placeholder="Notiz (optional)"><button class="save">✓ Aktivität speichern</button></div>`;
 const q=s=>el.querySelector(s),done=()=>weekActs(weekKey()).filter(a=>a.type==="gym").length;
 let type="gym",val=0;
 const mark=()=>el.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",+b.dataset.v===val));
-function wheels(){const box=q(".pk");box.innerHTML="";box.className="pk picker";const set=v=>{val=v;mark()};
+function wheels(){const box=q("[data-pk]");box.innerHTML="";box.className="picker";const set=v=>{val=v;mark()};
  if(type==="run")picker(box,true,val,set);else wheel(box,Array.from({length:type==="gym"?Math.max(15,done()+1):5000},(_,i)=>type==="gym"?i:i+1),val,v=>v,set);
  if(type!=="run")box.insertAdjacentHTML("beforeend",`<span class="unit">${T[type][3]}</span>`);mark()}
 function show(t){type=t;const c=T[t];val=t==="gym"?done():c[4][1];
