@@ -410,4 +410,52 @@ ensureExtensions();restoreSupabaseConfig();
 (()=>{const fit=()=>{const l=document.getElementById("ranklist"),n=document.querySelector(".nav");if(!l||!l.offsetParent)return;
 const h=n.getBoundingClientRect().top-(l.getBoundingClientRect().top+scrollY)-10;l.style.height=Math.max(300,Math.min(h,640))+"px"};
 new ResizeObserver(fit).observe(document.getElementById("ranks"));addEventListener("resize",fit);document.querySelector(".nav").addEventListener("click",()=>{scrollTo(0,0);requestAnimationFrame(fit)})})();
-</script><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style></body></html>
+</script><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="sheetcss">
+#sh{position:fixed;inset:0;z-index:60;background:#05040ccc;display:none;align-items:flex-end;justify-content:center}#sh.open{display:flex}
+#sh .p{box-sizing:border-box;width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;color:#fff;background:radial-gradient(at 100% 0,#7b3ff244,transparent 45%),radial-gradient(at 0 60%,#1e7bff2e,transparent 40%),#141222;border:1px solid #9d8cff55;box-shadow:0 -8px 40px #8b5cf640}
+#sh .grab{width:56px;height:6px;border-radius:3px;background:#8b7fd6;margin:0 auto 14px}
+#sh header,#sh .q{display:flex;gap:14px;align-items:center}#sh h2{margin:0;font-size:22px}#sh small{display:block;color:#b3b0dc;font-size:14px}
+#sh .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#1d4f91,#6d3fc4);border:1px solid #b9a5ff77}#sh .q .ic{background:#1e1c30}
+#sh button{font:inherit;color:#fff;cursor:pointer;border:1px solid #ffffff1c;background:#ffffff0f}
+#sh .x{margin-left:auto;align-self:flex-start;width:40px;height:40px;border-radius:50%;font-size:24px;padding:0}
+#sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border:1px solid #9d8cff44;border-radius:22px}
+#sh .tabs button{border:0;background:none;padding:8px 0;font-size:12.5px;border-radius:22px;display:grid;justify-items:center;gap:2px}
+#sh .tabs .on,#sh .chips .on{background:linear-gradient(120deg,#1ea0ff99,#a855f7cc);box-shadow:0 0 16px #8b5cf666;font-weight:700}
+#sh .picker{margin:10px 0}#sh .picker:before{border:1px solid #b9a5ff55;background:#ffffff17;height:44px;top:78px}
+#sh .wheel{-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}#sh .wheel .on{color:#fff;font-size:34px;font-weight:700}
+#sh .unit{position:absolute;right:12%;top:90px;pointer-events:none}
+#sh .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#sh .chips button{border-radius:14px;padding:11px 0;font-weight:600}
+#sh input{box-sizing:border-box;width:100%;margin-top:12px;padding:11px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1c;color:#fff;font-size:16px}
+#sh .save{width:100%;margin-top:14px;padding:16px;border-radius:24px;font-weight:700;font-size:17px;background:linear-gradient(90deg,#1e9bff,#6d4ee0,#b83ee8);box-shadow:0 0 22px #7c5cff77}
+</style><script>
+(()=>{
+const svg=p=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const T={gym:["Gym","Gym-Einheiten","Wie oft warst du diese Woche im Gym?","Einheiten",[0,1,2,3,4],'<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/>'],
+run:["Joggen","Joggen","Wie weit bist du heute gelaufen?","km",[2,3,5,8,10],'<circle cx="15" cy="4" r="1.5"/><path d="M5 10l5-3 4 2 2 4h4M12 9l-2 6 4 3v4M10 15l-2 4H4"/>'],
+push:["Liegestütze","Liegestütze","Wie viele hast du heute geschafft?","Wdh.",[10,20,30,50,100],'<circle cx="18" cy="8" r="1.5"/><path d="M3 17l12-5 3 6M3 19h18"/>'],
+pull:["Klimmzüge","Klimmzüge","Wie viele hast du heute geschafft?","Wdh.",[3,5,8,10,15],'<path d="M4 21V3M20 21V3M4 6h16M9 6v5h6V6"/><circle cx="12" cy="14" r="2"/>']};
+const el=document.createElement("div");el.id="sh";document.body.append(el);
+el.innerHTML=`<div class="p" role="dialog" aria-modal="true" aria-label="Aktivität erfassen"><div class="grab"></div><header><span class="ic">${svg(T.gym[5])}</span><div><h2>Aktivität erfassen</h2><small>Trainingseinheit schnell eintragen</small></div><button class="x" aria-label="Schließen">×</button></header><div class="tabs">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${svg(t[5])}${t[0]}</button>`).join("")}</div><div class="q"></div><div class="pk"></div><div class="chips"></div><input maxlength="100" placeholder="Notiz (optional)"><button class="save">✓ Aktivität speichern</button></div>`;
+const q=s=>el.querySelector(s),done=()=>weekActs(weekKey()).filter(a=>a.type==="gym").length;
+let type="gym",val=0;
+const mark=()=>el.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",+b.dataset.v===val));
+function wheels(){const box=q(".pk");box.innerHTML="";box.className="pk picker";const set=v=>{val=v;mark()};
+ if(type==="run")picker(box,true,val,set);else wheel(box,Array.from({length:type==="gym"?Math.max(15,done()+1):5000},(_,i)=>type==="gym"?i:i+1),val,v=>v,set);
+ if(type!=="run")box.insertAdjacentHTML("beforeend",`<span class="unit">${T[type][3]}</span>`);mark()}
+function show(t){type=t;const c=T[t];val=t==="gym"?done():c[4][1];
+ el.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ q(".q").innerHTML=`<span class="ic">${svg(c[5])}</span><div><h2>${c[1]}</h2><small>${c[2]}</small></div>`;
+ q(".chips").innerHTML=c[4].map(v=>`<button data-v="${v}">${v}</button>`).join("");wheels()}
+const open=()=>{el.classList.add("open");document.body.style.overflow="hidden";show(type)},close=()=>{el.classList.remove("open");document.body.style.overflow=""};
+el.onclick=e=>{const b=e.target.closest("button");if(e.target===el||b?.classList.contains("x"))return close();if(!b)return;
+ if(b.dataset.t)return show(b.dataset.t);if(b.dataset.v){val=+b.dataset.v;return wheels()}
+ if(!b.classList.contains("save"))return;
+ let n=1;if(type==="gym"){n=val-done();if(n<0)return msg("Zum Verringern bitte Einträge unter „Aktivitäten“ löschen.");if(!n)return close()}
+ const before=d.activities.length;
+ for(let i=0;i<n;i++){$("type").value=type;activityValue=type==="gym"?1:val;$("note").value=q("input").value;addActivity()}
+ if(d.activities.length>before){q("input").value="";close()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const card=$("type").closest(".card");[...card.children].forEach(c=>c.style.display="none");
+card.insertAdjacentHTML("beforeend",'<button class="btn primary" style="width:100%">+ Aktivität erfassen</button>');card.lastChild.onclick=open;
+})();
+</script></body></html>
