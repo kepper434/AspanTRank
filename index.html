@@ -411,11 +411,9 @@ ensureExtensions();restoreSupabaseConfig();
 const h=n.getBoundingClientRect().top-(l.getBoundingClientRect().top+scrollY)-10;l.style.height=Math.max(300,Math.min(h,640))+"px"};
 new ResizeObserver(fit).observe(document.getElementById("ranks"));addEventListener("resize",fit);document.querySelector(".nav").addEventListener("click",()=>{scrollTo(0,0);requestAnimationFrame(fit)})})();
 </script><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="dashbadge">#rankicon .medal{width:150px;height:150px}#rankicon{flex:none}@media(max-width:360px){#rankicon .medal{width:120px;height:120px}}</style><style id="sheetcss">
-#sh{position:fixed;inset:0;z-index:60;background:#05040ccc;display:none;align-items:flex-end;justify-content:center}#sh.open{display:flex}
-#sh .p{box-sizing:border-box;width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;color:#fff;background:radial-gradient(at 100% 0,#7b3ff244,transparent 45%),radial-gradient(at 0 60%,#1e7bff2e,transparent 40%),#141222;border:1px solid #9d8cff55;box-shadow:0 -8px 40px #8b5cf640}
-#sh .grab{width:56px;height:6px;border-radius:3px;background:#8b7fd6;margin:0 auto 14px}
+#sh .p{padding:16px;color:#fff}
 #sh header,#sh .q{display:flex;gap:14px;align-items:center}#sh h2{margin:0;font-size:22px}#sh small{display:block;color:#b3b0dc;font-size:14px}
-#sh .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#1d4f91,#6d3fc4);border:1px solid #b9a5ff77}#sh .q .ic{background:#1e1c30}
+#sh header{margin-bottom:0}#sh .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#1d4f91,#6d3fc4);border:1px solid #b9a5ff77}#sh .q .ic{background:#1e1c30}
 #sh button{font:inherit;color:#fff;cursor:pointer;border:1px solid #ffffff1c;background:#ffffff0f}
 #sh .x{margin-left:auto;align-self:flex-start;width:40px;height:40px;border-radius:50%;font-size:24px;padding:0}
 #sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border:1px solid #9d8cff44;border-radius:22px}
@@ -434,8 +432,8 @@ const T={gym:["Gym","Gym-Einheiten","Wie oft warst du diese Woche im Gym?","Einh
 run:["Joggen","Joggen","Wie weit bist du heute gelaufen?","km",[2,3,5,8,10],'<circle cx="15" cy="4" r="1.5"/><path d="M5 10l5-3 4 2 2 4h4M12 9l-2 6 4 3v4M10 15l-2 4H4"/>'],
 push:["Liegestütze","Liegestütze","Wie viele hast du heute geschafft?","Wdh.",[10,20,30,50,100],'<circle cx="18" cy="8" r="1.5"/><path d="M3 17l12-5 3 6M3 19h18"/>'],
 pull:["Klimmzüge","Klimmzüge","Wie viele hast du heute geschafft?","Wdh.",[3,5,8,10,15],'<path d="M4 21V3M20 21V3M4 6h16M9 6v5h6V6"/><circle cx="12" cy="14" r="2"/>']};
-const el=document.createElement("div");el.id="sh";document.body.append(el);
-el.innerHTML=`<div class="p" role="dialog" aria-modal="true" aria-label="Aktivität erfassen"><div class="grab"></div><header><span class="ic">${svg(T.gym[5])}</span><div><h2>Aktivität erfassen</h2><small>Trainingseinheit schnell eintragen</small></div><button class="x" aria-label="Schließen">×</button></header><div class="tabs">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${svg(t[5])}${t[0]}</button>`).join("")}</div><div class="q"></div><div class="pk"></div><div class="chips"></div><input maxlength="100" placeholder="Notiz (optional)"><button class="save">✓ Aktivität speichern</button></div>`;
+const el=document.createElement("div");el.id="sh";const card=$("type").closest(".card");card.before(el);card.style.display="none";
+el.innerHTML=`<div class="p card"><header><span class="ic">${svg(T.gym[5])}</span><div><h2>Aktivität erfassen</h2><small>Trainingseinheit schnell eintragen</small></div></header><div class="tabs">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${svg(t[5])}${t[0]}</button>`).join("")}</div><div class="q"></div><div class="pk"></div><div class="chips"></div><input maxlength="100" placeholder="Notiz (optional)"><button class="save">✓ Aktivität speichern</button></div>`;
 const q=s=>el.querySelector(s),done=()=>weekActs(weekKey()).filter(a=>a.type==="gym").length;
 let type="gym",val=0;
 const mark=()=>el.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",+b.dataset.v===val));
@@ -446,16 +444,14 @@ function show(t){type=t;const c=T[t];val=t==="gym"?done():c[4][1];
  el.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
  q(".q").innerHTML=`<span class="ic">${svg(c[5])}</span><div><h2>${c[1]}</h2><small>${c[2]}</small></div>`;
  q(".chips").innerHTML=c[4].map(v=>`<button data-v="${v}">${v}</button>`).join("");wheels()}
-const open=()=>{el.classList.add("open");document.body.style.overflow="hidden";show(type)},close=()=>{el.classList.remove("open");document.body.style.overflow=""};
-el.onclick=e=>{const b=e.target.closest("button");if(e.target===el||b?.classList.contains("x"))return close();if(!b)return;
+el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.t)return show(b.dataset.t);if(b.dataset.v){val=+b.dataset.v;return wheels()}
  if(!b.classList.contains("save"))return;
- let n=1;if(type==="gym"){n=val-done();if(n<0)return msg("Zum Verringern bitte Einträge unter „Aktivitäten“ löschen.");if(!n)return close()}
+ let n=1;if(type==="gym"){n=val-done();if(n<0)return msg("Zum Verringern bitte Einträge unter „Aktivitäten“ löschen.");if(!n)return}
  const before=d.activities.length;
  for(let i=0;i<n;i++){$("type").value=type;activityValue=type==="gym"?1:val;$("note").value=q("input").value;addActivity()}
- if(d.activities.length>before){q("input").value="";close()}};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const card=$("type").closest(".card");[...card.children].forEach(c=>c.style.display="none");
-card.insertAdjacentHTML("beforeend",'<button class="btn primary" style="width:100%">+ Aktivität erfassen</button>');card.lastChild.onclick=open;
+ if(d.activities.length>before){q("input").value="";show(type)}};
+show(type);
+new MutationObserver(()=>{if(el.offsetHeight)show(type)}).observe($("train"),{attributes:true,attributeFilter:["class","style","hidden"]});
 })();
 </script></body></html>
